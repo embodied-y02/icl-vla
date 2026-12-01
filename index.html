@@ -31,6 +31,9 @@
   --s1: #2a78d6;          /* π0.5-ICL */
   --s2: #eb6834;          /* InternVLA-ICL */
   --loss: #c23b3b;
+  --m-vis: #7458c2;       /* demonstration vision */
+  --m-act: #0e8a78;       /* demonstration actions */
+  --m-lang: #b7861a;      /* demonstration language */
   --heat-lo: #eef6f3;
   --heat-hi: #135f4e;
   --tile-a: #c9d6d2;
@@ -55,7 +58,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0d1412; --surface: #141d1b; --ink: #e6eeeb; --ink-2: #b3c1bd; --muted: #899893;
     --line: #26322f; --accent: #52c3a2; --accent-ink: #062019; --accent-soft: #17302a; --paper: #f7f8f8;
-    --s1: #3987e5; --s2: #d95926; --loss: #e66767;
+    --s1: #3987e5; --s2: #d95926; --loss: #e66767; --m-vis: #9b84e6; --m-act: #39c0a8; --m-lang: #d8a53b;
     --heat-lo: #18241f; --heat-hi: #5ed1ad;
     --tile-a: #2a3835; --tile-b: #3a4b47;
     color-scheme: dark;
@@ -64,7 +67,7 @@
 :root[data-theme="dark"] {
   --bg: #0d1412; --surface: #141d1b; --ink: #e6eeeb; --ink-2: #b3c1bd; --muted: #899893;
   --line: #26322f; --accent: #52c3a2; --accent-ink: #062019; --accent-soft: #17302a; --paper: #f7f8f8;
-  --s1: #3987e5; --s2: #d95926; --loss: #e66767;
+  --s1: #3987e5; --s2: #d95926; --loss: #e66767; --m-vis: #9b84e6; --m-act: #39c0a8; --m-lang: #d8a53b;
   --heat-lo: #18241f; --heat-hi: #5ed1ad;
   --tile-a: #2a3835; --tile-b: #3a4b47;
   color-scheme: dark;
@@ -163,12 +166,8 @@ figure .sheet { background: var(--paper); border: 1px solid var(--line); border-
 figcaption { font-size: 0.88rem; color: var(--muted); line-height: 1.5; max-width: 70ch; }
 figcaption b { color: var(--ink-2); font-weight: 600; }
 .figs { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; align-items: start; }
-/* Main figure on the left; a secondary figure plus the key numbers stacked on the right. */
-.figs.main-side { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.side .callouts { margin-top: 0; }
-.side .callout { flex-basis: 100%; }
-@media (max-width: 820px) { .figs, .figs.main-side { grid-template-columns: minmax(0, 1fr); } }
+.figs.one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 820px) { .figs { grid-template-columns: minmax(0, 1fr); } }
 
 /* explorer */
 .explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 22px; }
@@ -244,6 +243,10 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; color: var(--ink-2); }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 svg text { font-family: var(--f-mono); font-size: 12px; fill: var(--muted); }
+/* Fluid charts: viewBox width is set from the rendered width, so text stays 12px at any size. */
+svg.fluid { width: 100%; height: auto; display: block; }
+svg .lbl { fill: var(--ink-2); }
+.chart-note { margin: 0; font-size: 0.78rem; color: var(--muted); }
 svg .grid { stroke: var(--line); stroke-width: 1; }
 svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--bg); font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .12s; z-index: 5; font-variant-numeric: tabular-nums; }
@@ -470,23 +473,26 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           <p>We mask one demonstration modality at a time and keep the retrieved examples, the slot count and the query inputs fixed. For π0.5-ICL, <strong>masking demonstration actions gives the largest drop on every benchmark</strong>, most of all on LIBERO-Pro. For InternVLA-ICL, <strong>masking visual observations gives the largest drop on every benchmark</strong>, up to 4.5 points on LIBERO. Masking demonstration language has a smaller effect; the query instruction is always kept.</p>
           <p>On LIBERO-Mem, strict success with full context is only 1.5% for π0.5-ICL and 1.0% for InternVLA-ICL, so we compare mean tiered scores, which credit partial progress. Removing demonstration actions causes the largest drop for both models: 11.18 → 8.35 and 17.31 → 10.75.</p>
         </div>
-      </div>
-    </div>
-    <div class="figs main-side">
-      <figure>
-        <div class="sheet"><img src="static/figures/fig3_modality.png" alt="Grouped bars for π0.5-ICL and InternVLA-ICL on LIBERO, LIBERO-Plus and LIBERO-Pro: full context, without vision, without action, without language."></div>
-        <figcaption><b>Figure 3.</b> Modality ablation across benchmarks, 4-shot checkpoints.</figcaption>
-      </figure>
-      <div class="side">
-        <figure>
-          <div class="sheet"><img src="static/figures/fig4_mem.png" alt="Modality ablation on LIBERO-Mem showing strict success as the dark bar base and mean tiered score as total bar height."></div>
-          <figcaption><b>Figure 4.</b> LIBERO-Mem: solid bases show strict success, full bar height shows the mean tiered score.</figcaption>
-        </figure>
         <div class="callouts">
           <div class="callout"><b class="mono">53.99 → 43.90</b><span>π0.5-ICL on LIBERO-Pro without demonstration actions</span></div>
           <div class="callout"><b class="mono">−4.50 pts</b><span>InternVLA-ICL on LIBERO without demonstration vision</span></div>
           <div class="callout"><b class="mono">17.31 → 10.75</b><span>InternVLA-ICL tiered score on LIBERO-Mem without actions</span></div>
         </div>
+      </div>
+    </div>
+    <div class="figs one indent">
+      <div class="chart-card" id="mod-card">
+        <div class="chart-top">
+          <div><h4>Change when one demonstration modality is removed</h4><p class="sub">4-shot checkpoints · points vs full context · Figures 3 and 4</p></div>
+          <div class="seg" data-key="mod" role="group" aria-label="Model">
+            <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
+            <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:var(--m-vis)"></i>Without vision</span><span><i style="background:var(--m-act)"></i>Without actions</span><span><i style="background:var(--m-lang)"></i>Without language</span></div>
+        <svg class="fluid" id="mod-chart" role="img"></svg>
+        <div class="tip" id="mod-tip"></div>
+        <p class="chart-note">Hover a bar for the absolute score. LIBERO-Mem compares mean tiered scores, since strict success is at most 2% in every condition. InternVLA-ICL on LIBERO-Plus uses the 5,364-variant subset; π0.5-ICL uses all 10,030 variants.</p>
       </div>
     </div>
   </article>
@@ -509,11 +515,20 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         </div>
       </div>
     </div>
-    <div class="figs indent" style="grid-template-columns:minmax(0,1fr)">
-      <figure>
-        <div class="sheet"><img src="static/figures/fig5_action_perturb.png" alt="Four panels (LIBERO, LIBERO-Plus, LIBERO-Pro, LIBERO-Mem) comparing slot swap, same-task and cross-task action replacement for both models." style="max-width:720px;margin:0 auto;width:100%"></div>
-        <figcaption><b>Figure 5.</b> Action perturbations, 4-shot checkpoints. Slot Swap permutes the retrieved action chunks; Same-Task and Cross-Task replace them with chunks from other frames of the query task or from another task. Performance falls when the actions no longer come from the retrieved frames, while shuffling within them has little effect.</figcaption>
-      </figure>
+    <div class="figs one indent">
+      <div class="chart-card" id="pert-card">
+        <div class="chart-top">
+          <div><h4>Change after perturbing demonstration actions</h4><p class="sub">4-shot checkpoints · points vs full context · Figure 5</p></div>
+          <div class="seg" data-key="pert" role="group" aria-label="Model">
+            <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
+            <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Slot Swap · permute retrieved chunks</span><span><i style="background:var(--loss);opacity:.5"></i>Same-Task · chunks from other frames</span><span><i style="background:var(--loss)"></i>Cross-Task · chunks from another task</span></div>
+        <svg class="fluid" id="pert-chart" role="img"></svg>
+        <div class="tip" id="pert-tip"></div>
+        <p class="chart-note">Performance falls when the actions no longer come from the retrieved frames, while shuffling within them has little effect. LIBERO-Mem reports mean tiered score.</p>
+      </div>
     </div>
   </article>
 
@@ -531,22 +546,27 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
     </div>
     <div class="figs indent">
-      <div class="chart-card" id="gain-card">
+      <div class="chart-card" id="diff-card">
         <div class="chart-top">
-          <div><h4>ICL gain by difficulty level</h4><p class="sub">4-shot checkpoints, LIBERO-Plus, points over the original VLA</p></div>
-          <div class="legend"><span><i style="background:var(--s1)"></i>π0.5-ICL</span><span><i style="background:var(--s2)"></i>InternVLA-ICL</span></div>
+          <div><h4>ICL gain by difficulty level</h4><p class="sub">LIBERO-Plus · points over each checkpoint's baseline · Figure 6</p></div>
+          <div class="seg" data-key="diff" role="group" aria-label="Model">
+            <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
+            <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
+          </div>
         </div>
-        <svg id="gain-chart" viewBox="0 0 360 220" role="img" aria-label="Grouped bars of ICL gain per difficulty level. π0.5-ICL: L1 +3.4, L2 +6.1, L3 +8.0, L4 +9.7, L5 +9.7. InternVLA-ICL: L1 −0.6, L2 +0.9, L3 +3.5, L4 +1.9, L5 +0.1."></svg>
-        <div class="tip" id="gain-tip"></div>
+        <div class="legend" id="diff-legend"></div>
+        <svg class="fluid" id="diff-chart" role="img"></svg>
+        <div class="tip" id="diff-tip"></div>
+        <p class="chart-note">One line per separately trained checkpoint (K = 1–4 shots). L1: solved by all four reference policies; L5: by none.</p>
       </div>
-      <figure>
-        <div class="sheet"><img src="static/figures/fig7_perturbation.png" alt="Bar chart of ICL gains for each LIBERO-Plus perturbation type for both models."></div>
-        <figcaption><b>Figure 7.</b> ICL gains by LIBERO-Plus perturbation type. Robot initial-state perturbations bring large gains for both models.</figcaption>
-      </figure>
-      <figure style="grid-column:1/-1">
-        <div class="sheet"><img src="static/figures/fig6_difficulty.png" alt="Gain over baseline per difficulty level L1 to L5 for separately trained 1-, 2-, 3- and 4-shot checkpoints of both models." style="max-width:560px;margin:0 auto;width:100%"></div>
-        <figcaption><b>Figure 6.</b> ICL gains across difficulty levels for every trained shot count (π0.5-ICL top, InternVLA-ICL bottom).</figcaption>
-      </figure>
+      <div class="chart-card" id="ptype-card">
+        <div class="chart-top">
+          <div><h4>ICL gain by perturbation type</h4><p class="sub">LIBERO-Plus · 4-shot checkpoints · points over the original VLA · Figure 7</p></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--s1)"></i>π0.5-ICL</span><span><i style="background:var(--s2)"></i>InternVLA-ICL</span></div>
+        <svg class="fluid" id="ptype-chart" role="img"></svg>
+        <div class="tip" id="ptype-tip"></div>
+      </div>
     </div>
   </article>
 
@@ -620,7 +640,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   var NAMES = { pi: "π0.5-ICL", iv: "InternVLA-ICL", libero: "LIBERO", plus: "LIBERO-Plus", pro: "LIBERO-Pro", mem: "LIBERO-Mem" };
   var MODES = ["full", "shuf", "wrong"];
   var MODE_LABEL = { full: "Full context", shuf: "Shuffled", wrong: "Wrong-task" };
-  var state = { model: "pi", bench: "plus", mode: "full", heat: "pi" };
+  var state = { model: "pi", bench: "plus", mode: "full", heat: "pi", mod: "pi", pert: "pi", diff: "pi" };
+  var RENDER = {}; // seg key -> re-render function, filled in by each chart below
   var SIGMA = [1, 2, 3, 0]; // derangement used for the illustration: shot i shows actions of shot σ(i)
   var TASK = "pick up the ketchup bottle and place it in the basket";
   var WRONG = "open the top drawer and put the bowl inside";
@@ -635,7 +656,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       var b = ev.target.closest("button"); if (!b) return;
       seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
       state[seg.dataset.key] = b.dataset.v;
-      if (seg.dataset.key === "heat") renderHeat(); else renderExplorer();
+      (RENDER[seg.dataset.key] || renderExplorer)();
     });
   });
 
@@ -728,39 +749,174 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   function showTip(tip, card, svg, x, y, html) {
     var r = svg.getBoundingClientRect(), cr = card.getBoundingClientRect();
     var vb = svg.viewBox.baseVal; var k = r.width / vb.width;
-    tip.innerHTML = html; tip.style.left = (r.left - cr.left + x * k) + "px"; tip.style.top = (r.top - cr.top + y * k) + "px"; tip.classList.add("show");
+    tip.innerHTML = html; tip.style.top = (r.top - cr.top + y * k) + "px";
+    var half = tip.offsetWidth / 2, left = r.left - cr.left + x * k; // keep the tip inside the card
+    tip.style.left = Math.min(Math.max(left, half + 4), cr.width - half - 4) + "px"; tip.classList.add("show");
   }
   function hideTip(tip) { tip.classList.remove("show"); }
 
-  // RQ3: gain by difficulty (Figure 1 bottom, 4-shot checkpoints)
-  (function () {
-    var G = { pi: [3.4, 6.1, 8.0, 9.7, 9.7], iv: [-0.6, 0.9, 3.5, 1.9, 0.1] };
-    var svg = document.getElementById("gain-chart"), card = document.getElementById("gain-card"), tip = document.getElementById("gain-tip");
-    var L = 40, R = 352, T = 12, B = 190, lo = -2, hi = 12;
+  // helpers for the fluid charts: the viewBox matches the rendered width, so 12px text stays 12px
+  function signed(v, d) { return (v > 0 ? "+" : v < 0 ? "−" : "±") + (d == null ? String(Math.abs(v)) : Math.abs(v).toFixed(d)); }
+  function fluid(svg, h) {
+    var w = Math.max(280, Math.round(svg.getBoundingClientRect().width) || 600);
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    return w;
+  }
+  function ticks(lo, hi) {
+    var span = hi - lo, step = [1, 2, 5, 10].find(function (k) { return span / k <= 6; }) || 10;
+    var out = []; for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(2));
+    return out;
+  }
+  function hover(el, fn, tip) { el.addEventListener("mouseenter", fn); el.addEventListener("mouseleave", function () { hideTip(tip); }); }
+
+  // Grouped bars of a change vs a reference (diverging at 0). Used by RQ1 (modalities) and RQ2 (action perturbations).
+  function deltaBars(o) {
+    var svg = o.svg, H = 250, w = fluid(svg, H);
+    var L = 44, R = w - 6, T = 16, B = H - 34;
+    var all = []; ["pi", "iv"].forEach(function (m) { o.groups.forEach(function (g) { o.series.forEach(function (_, si) { all.push(o.val(m, g.key, si)); }); }); });
+    var lo = Math.min(0, Math.min.apply(null, all)), hi = Math.max(0, Math.max.apply(null, all));
+    var tk = ticks(lo, hi); lo = Math.min(lo, tk[0]); hi = Math.max(hi, tk[tk.length - 1]);
+    lo -= (hi - lo) * 0.1; // room for the value label under the deepest bar
     var y = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
-    [-2, 0, 3, 6, 9, 12].forEach(function (v) {
+    tk.forEach(function (v) {
       s("line", { x1: L, x2: R, y1: y(v), y2: y(v), "class": v === 0 ? "zero" : "grid" }, svg);
-      s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = (v > 0 ? "+" : "") + v;
+      s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = v === 0 ? "0" : signed(v);
     });
-    var gw = (R - L) / 5, bw = 22;
-    for (var i = 0; i < 5; i++) {
-      var cx = L + gw * i + gw / 2;
-      s("text", { x: cx, y: B + 20, "text-anchor": "middle" }, svg).textContent = "L" + (i + 1);
-      [["pi", -1], ["iv", 1]].forEach(function (p) {
-        var v = G[p[0]][i], x0 = cx + (p[1] < 0 ? -bw - 1 : 1);
+    var G = o.groups.length, S = o.series.length, gw = (R - L) / G;
+    var bw = Math.min(30, (gw * 0.72) / S), short = gw < 96;
+    o.groups.forEach(function (g, gi) {
+      var cx = L + gw * gi + gw / 2;
+      s("text", { x: cx, y: B + 22, "text-anchor": "middle", "class": "lbl" }, svg).textContent = short ? g.short : g.label;
+      var vals = o.series.map(function (_, si) { return o.val(o.model, g.key, si); });
+      var worst = vals.indexOf(Math.min.apply(null, vals));
+      o.series.forEach(function (ser, si) {
+        var v = vals[si], x0 = cx - (S * bw) / 2 + si * bw + 1;
         var top = Math.min(y(v), y(0)), hgt = Math.max(Math.abs(y(v) - y(0)), 1.5);
-        var r = s("rect", { x: x0, y: top, width: bw, height: hgt, rx: 3, fill: p[0] === "pi" ? "var(--s1)" : "var(--s2)" }, svg);
-        var hit = s("rect", { x: x0 - 2, y: T, width: bw + 4, height: B - T, fill: "transparent" }, svg);
-        (function (v, name, lvl, xm, ym) {
-          hit.addEventListener("mouseenter", function () { showTip(tip, card, svg, xm, ym, name + " · L" + lvl + ": <b>" + (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + " pts</b>"); });
-          hit.addEventListener("mouseleave", function () { hideTip(tip); });
-        })(v, NAMES[p[0]], i + 1, x0 + bw / 2, Math.min(y(v), y(0)));
+        s("rect", { x: x0, y: top, width: bw - 2, height: hgt, rx: 3, fill: ser.color, "fill-opacity": ser.opacity || 1 }, svg);
+        if (si === worst && v < 0 && bw >= 16) s("text", { x: x0 + (bw - 2) / 2, y: y(v) + 15, "text-anchor": "middle", "class": "lbl" }, svg).textContent = signed(v, o.labelDigits);
+        var hit = s("rect", { x: x0 - 1, y: T, width: bw, height: B - T, fill: "transparent" }, svg);
+        hover(hit, function () { showTip(o.tip, o.card, svg, x0 + (bw - 2) / 2, Math.min(y(v), y(0)), o.tipHtml(o.model, g, si)); }, o.tip);
       });
-    }
-    // direct labels on the endpoints that tell the story
-    s("text", { x: L + gw * 3.5 - 12, y: y(9.7) - 6, "text-anchor": "middle", style: "fill:var(--ink-2)" }, svg).textContent = "+9.7";
-    s("text", { x: L + gw * 2.5 + 12, y: y(3.5) - 6, "text-anchor": "middle", style: "fill:var(--ink-2)" }, svg).textContent = "+3.5";
-  })();
+    });
+    svg.setAttribute("aria-label", o.aria(o.model));
+  }
+
+  var BENCH4 = [{ key: "libero", label: "LIBERO", short: "LIBERO" }, { key: "plus", label: "LIBERO-Plus", short: "Plus" }, { key: "pro", label: "LIBERO-Pro", short: "Pro" }, { key: "mem", label: "LIBERO-Mem", short: "Mem" }];
+
+  // RQ1: modality ablation (Figures 3 and 4). [full, without vision, without actions, without language];
+  // success rate (%), LIBERO-Mem = mean tiered score. InternVLA-ICL on LIBERO-Plus is the 5,364-variant subset.
+  var MOD = {
+    pi: { libero: [92.70, 93.10, 91.10, 93.25], plus: [70.05, 69.44, 63.39, 68.62], pro: [53.99, 55.55, 43.90, 52.05], mem: [11.18, 16.87, 8.35, 10.71] },
+    iv: { libero: [96.60, 92.10, 95.80, 94.85], plus: [88.80, 84.97, 87.38, 87.12], pro: [54.77, 54.20, 57.10, 54.65], mem: [17.31, 14.29, 10.75, 15.51] }
+  };
+  var MEM_STRICT = { pi: [1.5, 1.5, 1.5, 0.5], iv: [1.0, 0.5, 1.0, 2.0] };
+  var MOD_SERIES = [{ label: "Without vision", color: "var(--m-vis)" }, { label: "Without actions", color: "var(--m-act)" }, { label: "Without language", color: "var(--m-lang)" }];
+  RENDER.mod = function () {
+    deltaBars({
+      svg: document.getElementById("mod-chart"), card: document.getElementById("mod-card"), tip: document.getElementById("mod-tip"),
+      model: state.mod, groups: BENCH4, series: MOD_SERIES, labelDigits: 2,
+      val: function (m, b, si) { var d = MOD[m][b]; return +(d[si + 1] - d[0]).toFixed(2); },
+      tipHtml: function (m, g, si) {
+        var d = MOD[m][g.key], v = +(d[si + 1] - d[0]).toFixed(2), mem = g.key === "mem";
+        return "<b>" + MOD_SERIES[si].label + "</b> · " + g.label + "<br>" + (mem ? "Tiered score " : "") + d[si + 1].toFixed(2) + (mem ? "" : "%") + " vs " + d[0].toFixed(2) + (mem ? "" : "%") + " full · <b>" + signed(v, 2) + " pts</b>" +
+          (mem ? "<br>Strict success " + MEM_STRICT[m][si + 1].toFixed(1) + "% (full " + MEM_STRICT[m][0].toFixed(1) + "%)" : "");
+      },
+      aria: function (m) { return NAMES[m] + ": change vs full context when removing demonstration vision, actions or language. " + BENCH4.map(function (g) { var d = MOD[m][g.key]; return g.label + " " + [1, 2, 3].map(function (i) { return signed(+(d[i] - d[0]).toFixed(2), 2); }).join(", "); }).join("; ") + "."; }
+    });
+  };
+
+  // RQ2: action perturbations (Figure 5). Changes vs full context as printed in the figure: [Slot Swap, Same-Task, Cross-Task].
+  var PERT = {
+    pi: { libero: [0.3, -5.5, -1.5], plus: [0.03, -1.1, -0.97], pro: [-0.5, -2.5, -4], mem: [-0.2, -1.1, -0.6] },
+    iv: { libero: [0.1, -13, -8], plus: [0.01, -2.58, -3.34], pro: [0.18, -4.5, -5.5], mem: [-2.34, -3, -3] }
+  };
+  var PERT_SERIES = [
+    { label: "Slot Swap", what: "retrieved chunks permuted across slots", color: "var(--accent)" },
+    { label: "Same-Task", what: "chunks from other frames of the query task", color: "var(--loss)", opacity: 0.5 },
+    { label: "Cross-Task", what: "chunks retrieved from another task", color: "var(--loss)" }
+  ];
+  RENDER.pert = function () {
+    deltaBars({
+      svg: document.getElementById("pert-chart"), card: document.getElementById("pert-card"), tip: document.getElementById("pert-tip"),
+      model: state.pert, groups: BENCH4, series: PERT_SERIES,
+      val: function (m, b, si) { return PERT[m][b][si]; },
+      tipHtml: function (m, g, si) { return "<b>" + PERT_SERIES[si].label + "</b> · " + g.label + "<br>" + PERT_SERIES[si].what + "<br><b>" + signed(PERT[m][g.key][si]) + " pts</b> vs full context" + (g.key === "mem" ? " (tiered score)" : ""); },
+      aria: function (m) { return NAMES[m] + ": change vs full context for Slot Swap, Same-Task and Cross-Task. " + BENCH4.map(function (g) { return g.label + " " + PERT[m][g.key].map(function (v) { return signed(v); }).join(", "); }).join("; ") + "."; }
+    });
+  };
+
+  // RQ3a: gain by difficulty level for each trained shot count (Figure 6), points over the checkpoint's baseline.
+  var DIFF = {
+    pi: [[9.01, 9.97, 12.33, 10.80, 11.51], [0.56, 5.30, 8.44, 6.59, 9.60], [10.11, 11.35, 13.26, 14.74, 11.98], [3.39, 6.11, 7.99, 9.69, 9.70]],
+    iv: [[0.65, 1.02, 1.49, 1.26, 1.78], [-0.50, -0.39, 3.55, 0.80, -1.00], [-1.50, 0.16, 2.61, 0.69, -1.00], [-0.56, 0.94, 3.55, 1.94, 0.12]]
+  };
+  var K_OPACITY = [0.35, 0.55, 0.75, 1];
+  RENDER.diff = function () {
+    var m = state.diff, data = DIFF[m], col = m === "pi" ? "var(--s1)" : "var(--s2)";
+    var svg = document.getElementById("diff-chart"), card = document.getElementById("diff-card"), tip = document.getElementById("diff-tip");
+    document.getElementById("diff-legend").innerHTML = data.map(function (_, k) { return '<span><i style="background:' + col + ";opacity:" + K_OPACITY[k] + '"></i>' + (k + 1) + "-shot</span>"; }).join("");
+    var H = 250, w = fluid(svg, H), L = 40, R = w - 10, T = 16, B = H - 34;
+    var lo = -2, hi = 15, tk = m === "pi" ? [0, 3, 6, 9, 12, 15] : [-2, 0, 2, 4];
+    if (m === "iv") { lo = -2; hi = 4; }
+    var x = function (i) { return L + 18 + i * ((R - L - 36) / 4); };
+    var y = function (v) { return T + (hi - v) / (hi - lo) * (B - T); };
+    tk.forEach(function (v) {
+      s("line", { x1: L, x2: R, y1: y(v), y2: y(v), "class": v === 0 ? "zero" : "grid" }, svg);
+      s("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, svg).textContent = v === 0 ? "0" : signed(v);
+    });
+    for (var i = 0; i < 5; i++) s("text", { x: x(i), y: B + 22, "text-anchor": "middle", "class": "lbl" }, svg).textContent = "L" + (i + 1);
+    var guide = s("line", { x1: 0, x2: 0, y1: T, y2: B, stroke: "var(--ink-2)", "stroke-dasharray": "3 3", opacity: 0 }, svg);
+    data.forEach(function (row, k) {
+      s("polyline", { points: row.map(function (v, i) { return x(i) + "," + y(v); }).join(" "), fill: "none", stroke: col, "stroke-opacity": K_OPACITY[k], "stroke-width": k === 3 ? 2.5 : 2, "stroke-linejoin": "round" }, svg);
+      row.forEach(function (v, i) { s("circle", { cx: x(i), cy: y(v), r: k === 3 ? 4.5 : 3.5, fill: col, "fill-opacity": K_OPACITY[k], stroke: "var(--surface)", "stroke-width": 1.5 }, svg); });
+    });
+    // one hover column per level: crosshair + all four checkpoints
+    for (var j = 0; j < 5; j++) (function (j) {
+      var cw = (R - L - 36) / 4, hit = s("rect", { x: x(j) - cw / 2, y: T, width: cw, height: B - T, fill: "transparent" }, svg);
+      hit.addEventListener("mouseenter", function () {
+        guide.setAttribute("x1", x(j)); guide.setAttribute("x2", x(j)); guide.setAttribute("opacity", 0.5);
+        var top = Math.min.apply(null, data.map(function (r) { return y(r[j]); }));
+        showTip(tip, card, svg, x(j), top, "<b>" + NAMES[m] + " · L" + (j + 1) + "</b><br>" + data.map(function (r, k) { return (k + 1) + "-shot " + signed(r[j], 1); }).join(" · "));
+      });
+      hit.addEventListener("mouseleave", function () { guide.setAttribute("opacity", 0); hideTip(tip); });
+    })(j);
+    svg.setAttribute("aria-label", NAMES[m] + " ICL gain per difficulty level L1–L5. " + data.map(function (r, k) { return (k + 1) + "-shot: " + r.map(function (v) { return signed(v, 1); }).join(", "); }).join("; ") + ".");
+  };
+
+  // RQ3b: gain by LIBERO-Plus perturbation type, 4-shot checkpoints (Figure 7), points over the original VLA.
+  var PTYPE = ["Background textures", "Camera viewpoints", "Language instructions", "Light conditions", "Object layout", "Robot initial states", "Sensor noise"];
+  var PTYPE_SHORT = ["Background", "Camera", "Language", "Light", "Layout", "Robot init.", "Sensor noise"];
+  var PT = { pi: [7.16, 13.70, 3.00, 9.89, 3.41, 10.32, 5.30], iv: [-4.54, 1.32, 1.04, -1.47, -1.31, 11.32, 0.91] };
+  RENDER.ptype = function () {
+    var svg = document.getElementById("ptype-chart"), card = document.getElementById("ptype-card"), tip = document.getElementById("ptype-tip");
+    var row = 34, H = PTYPE.length * row + 30, w = fluid(svg, H);
+    var narrow = w < 520, labW = narrow ? 92 : 160, L = labW + 8, R = w - 14, T = 6, B = H - 24, lo = -6, hi = 15;
+    var x = function (v) { return L + (v - lo) / (hi - lo) * (R - L); };
+    [-5, 0, 5, 10, 15].forEach(function (v) {
+      s("line", { x1: x(v), x2: x(v), y1: T, y2: B, "class": v === 0 ? "zero" : "grid" }, svg);
+      s("text", { x: x(v), y: B + 16, "text-anchor": "middle" }, svg).textContent = v === 0 ? "0" : signed(v);
+    });
+    PTYPE.forEach(function (name, i) {
+      var cy = T + i * row + row / 2;
+      s("text", { x: labW, y: cy + 4, "text-anchor": "end", "class": "lbl" }, svg).textContent = narrow ? PTYPE_SHORT[i] : name;
+      [["pi", -1], ["iv", 1]].forEach(function (p) {
+        var v = PT[p[0]][i], bh = 11, y0 = p[1] < 0 ? cy - bh - 1 : cy + 1;
+        var x0 = Math.min(x(v), x(0)), bwid = Math.max(Math.abs(x(v) - x(0)), 1.5);
+        s("rect", { x: x0, y: y0, width: bwid, height: bh, rx: 3, fill: p[0] === "pi" ? "var(--s1)" : "var(--s2)" }, svg);
+        var hit = s("rect", { x: L, y: y0 - 1, width: R - L, height: bh + 2, fill: "transparent" }, svg);
+        hover(hit, function () { showTip(tip, card, svg, v >= 0 ? x(v) : x(0), y0, NAMES[p[0]] + " · " + name + ": <b>" + signed(v, 2) + " pts</b>"); }, tip);
+      });
+    });
+    svg.setAttribute("aria-label", "ICL gain by LIBERO-Plus perturbation type, 4-shot. " + PTYPE.map(function (n, i) { return n + ": π0.5-ICL " + signed(PT.pi[i], 1) + ", InternVLA-ICL " + signed(PT.iv[i], 1); }).join("; ") + ".");
+  };
+
+  // re-render fluid charts when their width changes
+  var lastW = 0, rz;
+  window.addEventListener("resize", function () {
+    clearTimeout(rz);
+    rz = setTimeout(function () { if (Math.abs(innerWidth - lastW) < 8) return; lastW = innerWidth; ["mod", "pert", "diff", "ptype"].forEach(function (k) { RENDER[k](); }); }, 150);
+  });
 
   // RQ4a: heatmap K × N (Figure 8)
   var HEAT = {
@@ -849,6 +1005,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 
   renderExplorer();
   renderHeat();
+  lastW = innerWidth;
+  ["mod", "pert", "diff", "ptype"].forEach(function (k) { RENDER[k](); });
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderHeat);
   new MutationObserver(renderHeat).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 })();

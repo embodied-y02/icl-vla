@@ -11,3 +11,10 @@ fig6_difficulty.png      = Difficulty_Gains_Brighter_Colors.pdf
 fig7_perturbation.png    = Plus_Gains_Under_Different_Perturbations.pdf
 fig8_inference_shots.png = inference_shots_heatmap_times.pdf      (not shown on the page; interactive heatmap is used)
 fig9_training_shots.png  = training_shots_bars_times (1).pdf      (not shown on the page; interactive chart is used)
+
+Since 2026-12-01, Figures 3–7 are drawn as interactive charts in index.html (data inline in the script);
+the PNGs above are kept for reference only. Chart data provenance:
+- Figs 3–4: 4-shot modality-ablation summary tables (LIBERO / Pro / Mem: 总表_三个基准x11行.csv; LIBERO-Plus:
+  π0.5 all 10,030 variants, InternVLA 5,364-variant subset), cross-checked against the vector PDF bar heights.
+- Fig 5: the change labels printed in the corrected Figure 5.
+- Figs 6–7: bar heights read from the vector PDFs, consistent with the values quoted in the paper text.
