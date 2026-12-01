@@ -163,8 +163,10 @@ figure .sheet { background: var(--paper); border: 1px solid var(--line); border-
 figcaption { font-size: 0.88rem; color: var(--muted); line-height: 1.5; max-width: 70ch; }
 figcaption b { color: var(--ink-2); font-weight: 600; }
 .figs { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; align-items: start; }
-.figs.wide-left { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-@media (max-width: 820px) { .figs, .figs.wide-left { grid-template-columns: minmax(0, 1fr); } }
+/* Side-by-side figures with equal image heights: flex-grow = image width/height, basis = sheet padding + border (30px). */
+.figs.pair { display: flex; }
+.figs.pair > figure { flex: var(--ar) 1 30px; min-width: 0; }
+@media (max-width: 820px) { .figs { grid-template-columns: minmax(0, 1fr); } .figs.pair { display: grid; } }
 
 /* explorer */
 .explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 22px; }
@@ -473,12 +475,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         </div>
       </div>
     </div>
-    <div class="figs wide-left indent">
-      <figure>
+    <div class="figs pair">
+      <figure style="--ar:1.1175">
         <div class="sheet"><img src="static/figures/fig3_modality.png" alt="Grouped bars for π0.5-ICL and InternVLA-ICL on LIBERO, LIBERO-Plus and LIBERO-Pro: full context, without vision, without action, without language."></div>
         <figcaption><b>Figure 3.</b> Modality ablation across benchmarks, 4-shot checkpoints.</figcaption>
       </figure>
-      <figure>
+      <figure style="--ar:1.9515">
         <div class="sheet"><img src="static/figures/fig4_mem.png" alt="Modality ablation on LIBERO-Mem showing strict success as the dark bar base and mean tiered score as total bar height."></div>
         <figcaption><b>Figure 4.</b> LIBERO-Mem: solid bases show strict success, full bar height shows the mean tiered score.</figcaption>
       </figure>
