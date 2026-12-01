@@ -1,0 +1,13 @@
+Figures rendered from the original vector PDFs in ~/Desktop/cvpr画图 (≈2400 px wide, white margin trimmed).
+
+fig1_teaser.png          = intro_demonstration_modalities_revised (2).pdf
+                         + intro_action_correspondence_revised (2).pdf
+                         + intro_task_difficulty_recolored_labeled.pdf   (stacked top→bottom)
+fig2_context_window.png  = Framework_Centered_Labels (1).pdf
+fig3_modality.png        = Modality_Across_Benchmarks_Title_Centered.pdf
+fig4_mem.png             = Modality_LIBERO_Mem_Zoom_25 (6).pdf
+fig5_action_perturb.png  = Action_Perturbations_Combined_Legend_Title_Centered_Corrected.pdf
+fig6_difficulty.png      = Difficulty_Gains_Brighter_Colors.pdf
+fig7_perturbation.png    = Plus_Gains_Under_Different_Perturbations.pdf
+fig8_inference_shots.png = inference_shots_heatmap_times.pdf      (not shown on the page; interactive heatmap is used)
+fig9_training_shots.png  = training_shots_bars_times (1).pdf      (not shown on the page; interactive chart is used)
