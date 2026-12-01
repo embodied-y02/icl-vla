@@ -163,10 +163,12 @@ figure .sheet { background: var(--paper); border: 1px solid var(--line); border-
 figcaption { font-size: 0.88rem; color: var(--muted); line-height: 1.5; max-width: 70ch; }
 figcaption b { color: var(--ink-2); font-weight: 600; }
 .figs { display: grid; gap: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 28px; align-items: start; }
-/* Side-by-side figures with equal image heights: flex-grow = image width/height, basis = sheet padding + border (30px). */
-.figs.pair { display: flex; }
-.figs.pair > figure { flex: var(--ar) 1 30px; min-width: 0; }
-@media (max-width: 820px) { .figs { grid-template-columns: minmax(0, 1fr); } .figs.pair { display: grid; } }
+/* Main figure on the left; a secondary figure plus the key numbers stacked on the right. */
+.figs.main-side { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.side .callouts { margin-top: 0; }
+.side .callout { flex-basis: 100%; }
+@media (max-width: 820px) { .figs, .figs.main-side { grid-template-columns: minmax(0, 1fr); } }
 
 /* explorer */
 .explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 22px; }
@@ -468,22 +470,24 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           <p>We mask one demonstration modality at a time and keep the retrieved examples, the slot count and the query inputs fixed. For π0.5-ICL, <strong>masking demonstration actions gives the largest drop on every benchmark</strong>, most of all on LIBERO-Pro. For InternVLA-ICL, <strong>masking visual observations gives the largest drop on every benchmark</strong>, up to 4.5 points on LIBERO. Masking demonstration language has a smaller effect; the query instruction is always kept.</p>
           <p>On LIBERO-Mem, strict success with full context is only 1.5% for π0.5-ICL and 1.0% for InternVLA-ICL, so we compare mean tiered scores, which credit partial progress. Removing demonstration actions causes the largest drop for both models: 11.18 → 8.35 and 17.31 → 10.75.</p>
         </div>
+      </div>
+    </div>
+    <div class="figs main-side">
+      <figure>
+        <div class="sheet"><img src="static/figures/fig3_modality.png" alt="Grouped bars for π0.5-ICL and InternVLA-ICL on LIBERO, LIBERO-Plus and LIBERO-Pro: full context, without vision, without action, without language."></div>
+        <figcaption><b>Figure 3.</b> Modality ablation across benchmarks, 4-shot checkpoints.</figcaption>
+      </figure>
+      <div class="side">
+        <figure>
+          <div class="sheet"><img src="static/figures/fig4_mem.png" alt="Modality ablation on LIBERO-Mem showing strict success as the dark bar base and mean tiered score as total bar height."></div>
+          <figcaption><b>Figure 4.</b> LIBERO-Mem: solid bases show strict success, full bar height shows the mean tiered score.</figcaption>
+        </figure>
         <div class="callouts">
           <div class="callout"><b class="mono">53.99 → 43.90</b><span>π0.5-ICL on LIBERO-Pro without demonstration actions</span></div>
           <div class="callout"><b class="mono">−4.50 pts</b><span>InternVLA-ICL on LIBERO without demonstration vision</span></div>
           <div class="callout"><b class="mono">17.31 → 10.75</b><span>InternVLA-ICL tiered score on LIBERO-Mem without actions</span></div>
         </div>
       </div>
-    </div>
-    <div class="figs pair">
-      <figure style="--ar:1.1175">
-        <div class="sheet"><img src="static/figures/fig3_modality.png" alt="Grouped bars for π0.5-ICL and InternVLA-ICL on LIBERO, LIBERO-Plus and LIBERO-Pro: full context, without vision, without action, without language."></div>
-        <figcaption><b>Figure 3.</b> Modality ablation across benchmarks, 4-shot checkpoints.</figcaption>
-      </figure>
-      <figure style="--ar:1.9515">
-        <div class="sheet"><img src="static/figures/fig4_mem.png" alt="Modality ablation on LIBERO-Mem showing strict success as the dark bar base and mean tiered score as total bar height."></div>
-        <figcaption><b>Figure 4.</b> LIBERO-Mem: solid bases show strict success, full bar height shows the mean tiered score.</figcaption>
-      </figure>
     </div>
   </article>
 
