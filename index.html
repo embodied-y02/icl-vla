@@ -481,10 +481,13 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         <div class="flow-sources">
           <div class="flow-node flow-query" data-stage="0">
             <b>Query q<sub>t</sub></b>
-            <div class="flow-cameras"><div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top View</div></div>
+            <div class="flow-cameras">
+              <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
+              <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
+            </div>
           </div>
           <div class="flow-arrow" data-stage="1" aria-hidden="true"></div>
-          <div class="flow-node flow-query" data-stage="1"><b>DINOv2 Retrieval</b><small>Match Top Views</small></div>
+          <div class="flow-node flow-query" data-stage="1"><b>DINOv2 Retrieval</b><small>Match Top Views Only</small></div>
           <div class="flow-arrow reverse" data-stage="1" aria-hidden="true"></div>
           <div class="flow-node flow-bank" data-stage="0">
             <b>Task Demo Bank</b>
