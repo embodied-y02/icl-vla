@@ -277,6 +277,11 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .flow-node b { font-size: .88rem; }
 .flow-node small { color: var(--ink-2); font-size: .75rem; line-height: 1.3; }
 .flow-query, .flow-vla { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); background: color-mix(in srgb, var(--flow-blue) 8%, var(--surface)); }
+.flow-vla { gap: 7px; }
+.flow-vla.is-icl { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface)); }
+.flow-policy-inputs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; }
+.flow-policy-token { padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--flow-blue), var(--line) 60%); border-radius: 4px; background: var(--surface); color: var(--flow-blue); font: .72rem var(--f-mono); }
+.flow-policy-token.demo { border-color: var(--accent); color: var(--accent); }
 .flow-bank, .flow-context { border-color: color-mix(in srgb, var(--accent), var(--line) 55%); background: var(--accent-soft); }
 .flow-action { border-color: color-mix(in srgb, var(--flow-gold), var(--line) 55%); background: color-mix(in srgb, var(--flow-gold) 9%, var(--surface)); }
 .flow-rail { position: absolute; z-index: -1; top: 26px; bottom: 26px; left: 3px; width: 23px; border: 2px dashed var(--flow-blue); border-right: 0; border-radius: 9px 0 0 9px; }
@@ -303,8 +308,6 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .flow-state::after { content: ""; width: 29px; height: 5px; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 6px); opacity: .6; }
 .flow-chunk { padding: 3px 2px; border: 1px solid color-mix(in srgb, var(--flow-gold), var(--line) 60%); border-radius: 4px; color: var(--flow-gold); background: color-mix(in srgb, var(--flow-gold) 8%, var(--surface)); font: .71rem var(--f-mono); overflow-wrap: anywhere; }
 .flow-current .flow-chunk { border-style: dashed; }
-.flow-branches { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px; }
-.flow-branches > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
 .flow-execute { grid-template-columns: auto minmax(0, 1fr); align-items: center; text-align: left; gap: 9px; }
 .flow-execute video { width: 52px; aspect-ratio: 1; display: block; border-radius: 5px; }
 .flow-execute small { display: block; }
@@ -461,7 +464,11 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           <small>Task instruction · robot state*</small>
         </div>
         <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
-        <div class="flow-node flow-vla" data-stage="3"><b>Original VLA policy</b><small>Public LIBERO checkpoint · frozen at inference</small></div>
+        <div class="flow-node flow-vla" data-stage="3">
+          <b>Original VLA policy</b>
+          <div class="flow-policy-inputs"><span class="flow-policy-token">Query q<sub>t</sub></span></div>
+          <small>Predicts from the current observation and instruction.<br>Public LIBERO checkpoint · frozen at inference</small>
+        </div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
         <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
@@ -527,19 +534,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           </div>
         </div>
         <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
-        <div class="flow-node flow-vla" data-stage="3"><b>ICL policy</b><small>Post-trained on demonstrations · frozen at inference</small></div>
-        <div class="flow-branches">
-          <div>
-            <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
-            <div class="flow-node flow-action" data-stage="3"><b>π0.5-ICL · Action interpolation</b><small>Blend prediction with nearest shot A₁</small></div>
-            <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
-          </div>
-          <div>
-            <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
-            <div class="flow-node" data-stage="3"><b>InternVLA-ICL</b><small>Use the model prediction directly</small></div>
-            <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
-          </div>
+        <div class="flow-node flow-vla is-icl" data-stage="3">
+          <b>ICL policy</b>
+          <div class="flow-policy-inputs"><span class="flow-policy-token">Query q<sub>t</sub></span> + <span class="flow-policy-token demo">Retrieved demos E<sub>t</sub></span></div>
+          <small>Uses demo observations and known action chunks to inform the query prediction.<br>Post-trained with retrieved context · frozen at inference</small>
         </div>
+        <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
         <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
         <div class="flow-node flow-execute" data-stage="4">
@@ -556,7 +556,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     <div>
       <h3>What we changed</h3>
       <dl class="defs">
-        <div><dt>Policy</dt><dd style="margin:0">We extend the public π0.5-LIBERO and InternVLA-A1.5 LIBERO checkpoints to condition on retrieved observations and known action chunks. Demo actions carry role and retrieval rank. π0.5 also blends its prediction with the nearest shot’s action chunk when one is available.</dd></div>
+        <div><dt>Policy</dt><dd style="margin:0">We extend the public π0.5-LIBERO and InternVLA-A1.5 LIBERO checkpoints to condition on retrieved observations and known action chunks. The query’s action prediction can attend to both its own observation and the retrieved shots. Demo actions carry role and retrieval rank.</dd></div>
         <div><dt>Training</dt><dd style="margin:0">We post-train separate checkpoints for K = 1, 2, 3 and 4 shots using the same 2,000 LIBERO-40 trajectories. During training, DINOv2 retrieval searches frames from other episodes of the same task.</dd></div>
         <div><dt>Evaluation</dt><dd style="margin:0">We freeze model weights and vary the context: how many shots to keep, which modalities to show, how actions are paired with observations, and which task bank supplies the shots. N = 0 evaluates the ICL checkpoint with an empty context. The original VLA is a separate baseline.</dd></div>
       </dl>
