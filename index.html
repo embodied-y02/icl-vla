@@ -190,8 +190,10 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .shot header small { font-family: var(--f-mono); font-size: 0.68rem; color: var(--muted); }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .tile { aspect-ratio: 1; max-width: 100%; border-radius: 6px; position: relative; overflow: hidden; background: linear-gradient(160deg, var(--tile-a), var(--tile-b)); transition: background .4s; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-.tile.zoom img { transform: scale(1.9); transform-origin: 62% 72%; }
+.tile img, .tile video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.tile [hidden] { display: none; }
+.media-toolbar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.media-toolbar button { font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 .tile::after { content: attr(data-l); position: absolute; left: 4px; bottom: 4px; font-family: var(--f-mono); font-size: 0.62rem; line-height: 1.5; padding: 0 4px; border-radius: 3px; color: var(--ink); background: color-mix(in srgb, var(--bg) 82%, transparent); }
 .wrong .tile { outline: 2px solid var(--loss); outline-offset: -2px; }
 .strip-note { font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
@@ -404,7 +406,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
     </div>
 
-    <div class="strip-wrap"><div class="strip" id="strip" aria-label="Context window: four retrieved shots followed by the current query"></div><p class="strip-note">LIBERO frames from Figure 2, reused for illustration. State and action blocks are schematic.</p></div>
+    <div class="media-toolbar"><button type="button" id="toggle-clips" aria-controls="strip" aria-pressed="false">Pause videos</button></div>
+    <div class="strip-wrap"><div class="strip" id="strip" aria-label="Context window: four retrieved shots followed by the current query"></div><p class="strip-note">Looping top / wrist views from <a href="https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets" target="_blank" rel="noopener">LIBERO demonstrations</a>, played at 2× speed. Clips illustrate the context structure; they are not actual retrieved rankings or model predictions. State and action blocks are schematic.</p></div>
 
     <div class="result">
       <div class="readout" aria-live="polite">
@@ -662,18 +665,60 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 
   // context window strip
   var strip = document.getElementById("strip");
-  var FR = "static/frames/";
-  function frame(n) { return FR + n + ".jpg"; }
-  function tiles(prefix) {
+  var VIDEO_ROOT = "static/videos/";
+  var clipVideos = [];
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var clipsPaused = reduceMotion.matches;
+  var clipsVisible = false;
+  var clipButton = document.getElementById("toggle-clips");
+  function updatePlayback() {
+    var play = !clipsPaused && clipsVisible && !document.hidden;
+    clipVideos.forEach(function (video) {
+      if (play) {
+        var promise = video.play();
+        if (promise) promise.catch(function () { /* Poster remains visible if autoplay is blocked. */ });
+      } else video.pause();
+    });
+    clipButton.textContent = clipsPaused ? "Play videos" : "Pause videos";
+    clipButton.setAttribute("aria-pressed", String(clipsPaused));
+  }
+  function setClip(ref, name) {
+    if (ref.name === name) return;
+    ref.name = name;
+    ref.video.poster = VIDEO_ROOT + name + ".jpg";
+    ref.fallback.src = ref.video.poster;
+    ref.fallback.hidden = true;
+    ref.video.hidden = false;
+    ref.video.src = VIDEO_ROOT + name + ".mp4";
+    ref.video.load();
+  }
+  function tiles(prefix, description) {
     var t = el("div", "tiles"), refs = {};
     ["top", "wrist"].forEach(function (lab) {
       var tile = el("div", "tile"); tile.dataset.l = lab;
-      var img = el("img"); img.alt = ""; img.src = frame(prefix + lab);
-      tile.appendChild(img); t.appendChild(tile); refs[lab] = { tile: tile, img: img };
+      var video = el("video");
+      video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
+      video.preload = "metadata";
+      video.setAttribute("aria-label", description + ", " + lab + " camera");
+      var fallback = el("img"); fallback.alt = description + ", " + lab + " camera"; fallback.hidden = true;
+      video.addEventListener("error", function () { video.hidden = true; fallback.hidden = false; });
+      tile.appendChild(video); tile.appendChild(fallback); t.appendChild(tile);
+      refs[lab] = { tile: tile, video: video, fallback: fallback };
+      setClip(refs[lab], prefix + "-" + lab);
+      clipVideos.push(video);
     });
     t.refs = refs;
     return t;
   }
+  clipButton.addEventListener("click", function () { clipsPaused = !clipsPaused; updatePlayback(); });
+  document.addEventListener("visibilitychange", updatePlayback);
+  reduceMotion.addEventListener("change", function (event) { clipsPaused = event.matches; updatePlayback(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      clipsVisible = entries[0].isIntersecting; updatePlayback();
+    }, { threshold: 0.05 }).observe(strip);
+  } else clipsVisible = true;
   function stateBar(label) {
     var s = el("div", "state"); s.appendChild(el("em", null, label));
     for (var i = 0; i < 7; i++) s.appendChild(el("i"));
@@ -683,7 +728,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   for (var i = 0; i < 4; i++) {
     var c = el("div", "shot");
     var h = el("header"); h.appendChild(el("b", null, "Shot " + (i + 1))); h.appendChild(el("small", null, "rank " + (i + 1)));
-    var tl = tiles("");
+    var tl = tiles("ketchup-" + (i + 1), "Shot " + (i + 1) + ": " + TASK);
     c.appendChild(h); c.appendChild(tl); c.appendChild(stateBar("s" + (i + 1)));
     var ins = el("div", "instr"); c.appendChild(ins);
     var a = el("div", "act"); c.appendChild(a);
@@ -692,7 +737,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   strip.appendChild(el("div", "sep"));
   var q = el("div", "shot query");
   var qh = el("header"); qh.appendChild(el("b", null, "Query")); qh.appendChild(el("small", null, "frame t"));
-  q.appendChild(qh); q.appendChild(tiles("query_")); q.appendChild(stateBar("st"));
+  q.appendChild(qh); q.appendChild(tiles("ketchup-5", "Query illustration: " + TASK)); q.appendChild(stateBar("st"));
   q.appendChild(el("div", "instr", "“" + TASK + "”"));
   q.appendChild(el("div", "act q", "<span>? predict Â<sub>t</sub></span>"));
   strip.appendChild(q);
@@ -711,14 +756,17 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     shotEls.forEach(function (s, i) {
       s.card.classList.toggle("wrong", m === "wrong");
       var other = m === "wrong";
-      s.tiles.top.img.src = frame(other ? "other_" + i : "top");
-      s.tiles.wrist.img.src = frame(other ? "other_" + i : "wrist");
-      s.tiles.wrist.tile.classList.toggle("zoom", other);
+      var prefix = (other ? "drawer-" : "ketchup-") + (i + 1);
+      ["top", "wrist"].forEach(function (lab) {
+        setClip(s.tiles[lab], prefix + "-" + lab);
+        s.tiles[lab].video.setAttribute("aria-label", "Shot " + (i + 1) + ": " + (other ? WRONG : TASK) + ", " + lab + " camera");
+      });
       s.ins.textContent = "“" + (m === "wrong" ? WRONG : TASK) + "”";
       var src = m === "shuf" ? SIGMA[i] : i;
       s.act.innerHTML = "<span>A<sub>" + (src + 1) + "</sub>" + (m === "wrong" ? "′" : "") + "</span>";
       s.act.classList.toggle("moved", m === "shuf");
     });
+    updatePlayback();
     var d = T2[state.model][state.bench];
     var isMem = state.bench === "mem";
     var max = isMem ? 20 : 100;

@@ -1,0 +1,14 @@
+LIBERO demonstration clips
+
+Source dataset: yifengzhu-hf/LIBERO-datasets
+https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets
+Dataset license as declared on Hugging Face: Apache-2.0 (see LICENSE-2.0.txt).
+Original project: https://github.com/Lifelong-Robot-Learning/LIBERO
+
+These MP4 files were derived from the dataset's agentview_rgb and eye_in_hand_rgb
+observations. Changes: vertical image flip, sampling every second source frame,
+H.264 encoding at 20 fps (2x the original 20 Hz demonstration speed), and JPEG
+poster extraction. No synthetic robot motion was added.
+
+sources.json records the source revision, task, episode, and camera for each file.
+The clips illustrate context slots and are not retrieved rankings or model outputs.

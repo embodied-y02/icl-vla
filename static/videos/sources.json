@@ -1,0 +1,185 @@
+{
+  "license": "Apache-2.0",
+  "clips": [
+    {
+      "file": "ketchup-1-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_0",
+      "observation": "agentview_rgb",
+      "frames": 124,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-1-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_0",
+      "observation": "eye_in_hand_rgb",
+      "frames": 124,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-2-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_1",
+      "observation": "agentview_rgb",
+      "frames": 78,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-2-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_1",
+      "observation": "eye_in_hand_rgb",
+      "frames": 78,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-3-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_2",
+      "observation": "agentview_rgb",
+      "frames": 69,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-3-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_2",
+      "observation": "eye_in_hand_rgb",
+      "frames": 69,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-4-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_3",
+      "observation": "agentview_rgb",
+      "frames": 68,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-4-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_3",
+      "observation": "eye_in_hand_rgb",
+      "frames": 68,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-5-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_4",
+      "observation": "agentview_rgb",
+      "frames": 74,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "ketchup-5-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket_demo.hdf5",
+      "episode": "demo_4",
+      "observation": "eye_in_hand_rgb",
+      "frames": 74,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-1-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_0",
+      "observation": "agentview_rgb",
+      "frames": 85,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-1-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_0",
+      "observation": "eye_in_hand_rgb",
+      "frames": 85,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-2-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_1",
+      "observation": "agentview_rgb",
+      "frames": 94,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-2-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_1",
+      "observation": "eye_in_hand_rgb",
+      "frames": 94,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-3-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_2",
+      "observation": "agentview_rgb",
+      "frames": 142,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-3-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_2",
+      "observation": "eye_in_hand_rgb",
+      "frames": 142,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-4-top.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_3",
+      "observation": "agentview_rgb",
+      "frames": 100,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    },
+    {
+      "file": "drawer-4-wrist.mp4",
+      "source": "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets/blob/f13aa24a3da8c43c7225569f28c562979fa0e35a/libero_goal/open_the_top_drawer_and_put_the_bowl_inside_demo.hdf5",
+      "episode": "demo_3",
+      "observation": "eye_in_hand_rgb",
+      "frames": 100,
+      "fps": 20,
+      "source_frame_stride": 2,
+      "vertical_flip": true
+    }
+  ]
+}
