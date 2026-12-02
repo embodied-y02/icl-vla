@@ -89,7 +89,7 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 p { margin: 0; }
 .frame { max-width: var(--frame); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
-.eyebrow { font-family: var(--f-mono); font-size: var(--step--1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow { font-family: var(--f-mono); font-size: var(--step--1); letter-spacing: 0.08em; color: var(--muted); }
 
 /* nav */
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
@@ -152,7 +152,7 @@ section.block { padding-block: 56px; border-top: 1px solid var(--line); }
 .glance { margin-top: 44px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
 .glance a { display: grid; gap: 6px; align-content: start; padding: 16px 18px 16px 0; color: inherit; text-decoration: none; }
 .glance a + a { padding-left: 18px; border-left: 1px solid var(--line); }
-.glance .g-rq { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.glance .g-rq { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
 .glance .g-claim { font-family: var(--f-display); font-size: 1.15rem; line-height: 1.3; }
 .glance .g-num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--accent); font-weight: 600; margin-top: 4px; }
 .glance .g-ctx { font-size: 0.8rem; color: var(--muted); }
@@ -173,7 +173,7 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .explorer { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 22px; }
 .controls { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: end; }
 .ctl { display: grid; gap: 6px; }
-.ctl > span { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ctl > span { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--bg); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .seg::-webkit-scrollbar { display: none; }
 .seg button { flex: none; white-space: nowrap; }
@@ -204,7 +204,7 @@ figcaption b { color: var(--ink-2); font-weight: 600; }
 .wrong .instr { color: var(--loss); }
 .act { font-family: var(--f-mono); font-size: 0.8rem; font-weight: 600; padding: 6px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); border: 1px solid transparent; display: flex; justify-content: space-between; align-items: center; transition: transform .35s, background .3s; }
 .act.moved { border: 1px dashed var(--accent); background: transparent; }
-.act.moved::after { content: "swapped"; font-weight: 400; font-size: 0.64rem; color: var(--muted); }
+.act.moved::after { content: "Swapped"; font-weight: 400; font-size: 0.64rem; color: var(--muted); }
 .act.q { background: transparent; border: 1px dashed var(--muted); color: var(--muted); justify-content: center; }
 .query { border-color: var(--accent); }
 .result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; align-items: center; }
@@ -279,9 +279,6 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .flow-query, .flow-vla { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); background: color-mix(in srgb, var(--flow-blue) 8%, var(--surface)); }
 .flow-vla { gap: 7px; }
 .flow-vla.is-icl { border-color: var(--accent); background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface)); }
-.flow-policy-inputs { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; }
-.flow-policy-token { padding: 3px 7px; border: 1px solid color-mix(in srgb, var(--flow-blue), var(--line) 60%); border-radius: 4px; background: var(--surface); color: var(--flow-blue); font: .72rem var(--f-mono); }
-.flow-policy-token.demo { border-color: var(--accent); color: var(--accent); }
 .flow-bank, .flow-context { border-color: color-mix(in srgb, var(--accent), var(--line) 55%); background: var(--accent-soft); }
 .flow-action { border-color: color-mix(in srgb, var(--flow-gold), var(--line) 55%); background: color-mix(in srgb, var(--flow-gold) 9%, var(--surface)); }
 .flow-rail { position: absolute; z-index: -1; top: 26px; bottom: 26px; left: 3px; width: 23px; border: 2px dashed var(--flow-blue); border-right: 0; border-radius: 9px 0 0 9px; }
@@ -334,7 +331,7 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 }
 table.bench { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 table.bench th, table.bench td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-table.bench th { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+table.bench th { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
 table.bench td.n { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
 table.bench th.n { text-align: right; }
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -357,11 +354,11 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 
 <nav class="nav" aria-label="Sections">
   <div class="frame">
-    <a class="brand" href="#top">In-Context Examples for VLAs</a>
+    <a class="brand" href="#top">In-Context Examples For VLAs</a>
     <ul>
       <li><a class="l" href="#abstract">Abstract</a></li>
       <li><a class="l" href="#setup">Setup</a></li>
-      <li><a class="l" href="#explore">Context window</a></li>
+      <li><a class="l" href="#explore">Context Window</a></li>
       <li><a class="l" href="#findings">Findings</a></li>
       <li><a class="l" href="#bibtex">BibTeX</a></li>
     </ul>
@@ -369,7 +366,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 </nav>
 
 <header class="hero frame" id="top">
-  <div class="eyebrow">arXiv preprint · 2026</div>
+  <div class="eyebrow">arXiv Preprint · 2026</div>
   <h1>What Makes Good <br class="lg"><em>In&#8209;Context Examples</em> <br class="lg">for <span class="nw">Vision-Language-Action</span> Models?</h1>
 
   <div class="authors">
@@ -403,19 +400,19 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13"/></svg>Paper (PDF)</a>
     <!-- TODO: replace href with the arXiv abs URL and remove aria-disabled once the paper is live -->
     <a class="btn" href="#" aria-disabled="true" id="arxiv-link">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2l10 12M13 2L3 14"/></svg>arXiv <small>soon</small></a>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 2l10 12M13 2L3 14"/></svg>arXiv <small>Soon</small></a>
     <!-- TODO: replace href with the code repository URL -->
     <a class="btn" href="#" aria-disabled="true" id="code-link">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4L1.5 8l4 4M10.5 4l4 4-4 4"/></svg>Code <small>soon</small></a>
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5.5 4L1.5 8l4 4M10.5 4l4 4-4 4"/></svg>Code <small>Soon</small></a>
     <a class="btn" href="#bibtex">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 2.5h4.5a1.5 1.5 0 0 1 1 .5 1.5 1.5 0 0 1 1-.5h4.5v11H9a1 1 0 0 0-1 1 1 1 0 0 0-1-1H2.5z"/></svg>BibTeX</a>
   </div>
 
   <div class="stats">
-    <div><b>2</b><span>VLA backbones · π0.5 and InternVLA-A1.5</span></div>
-    <div><b>4</b><span>LIBERO benchmarks · standard, Plus, Pro, Mem</span></div>
-    <div><b>2,000</b><span>Post-training demonstrations · 40 LIBERO tasks</span></div>
-    <div><b>8</b><span>ICL checkpoints · 1 to 4 shots per backbone</span></div>
+    <div><b>2</b><span>VLA Backbones · π0.5 And InternVLA-A1.5</span></div>
+    <div><b>4</b><span>LIBERO Benchmarks · Standard, Plus, Pro, Mem</span></div>
+    <div><b>2,000</b><span>Post-Training Demonstrations · 40 LIBERO Tasks</span></div>
+    <div><b>8</b><span>ICL Checkpoints · 1 To 4 Shots Per Backbone</span></div>
   </div>
 </header>
 
@@ -435,77 +432,75 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     </div>
   </div>
 
-  <nav class="glance" aria-label="Findings at a glance">
-    <a href="#modality"><span class="g-rq">RQ1 · Modality</span><span class="g-claim">Actions and images matter most; demonstration language adds little.</span><span class="g-num">53.99 → 43.90</span><span class="g-ctx">π0.5-ICL on LIBERO-Pro without actions</span></a>
-    <a href="#correspondence"><span class="g-rq">RQ2 · Correspondence</span><span class="g-claim">Shuffling actions among the retrieved shots barely changes success.</span><span class="g-num">−0.21 … +1.45 pts</span><span class="g-ctx">2- to 4-shot checkpoints on LIBERO-Plus</span></a>
-    <a href="#difficulty"><span class="g-rq">RQ3 · Difficulty</span><span class="g-claim">ICL gains grow with task difficulty, then fade on the hardest variants.</span><span class="g-num">+3.4 → +9.7 pts</span><span class="g-ctx">π0.5-ICL 4-shot, level L1 → L5</span></a>
-    <a href="#shots"><span class="g-rq">RQ4 · Context length</span><span class="g-claim">More shots are not always better, in training or at inference.</span><span class="g-num">82.44% vs 80.16%</span><span class="g-ctx">3-shot π0.5-ICL with 2 vs 3 shots</span></a>
+  <nav class="glance" aria-label="Findings At A Glance">
+    <a href="#modality"><span class="g-rq">RQ1 · Modality</span><span class="g-claim">Actions and images matter most; demonstration language adds little.</span><span class="g-num">53.99 → 43.90</span><span class="g-ctx">π0.5-ICL On LIBERO-Pro Without Actions</span></a>
+    <a href="#correspondence"><span class="g-rq">RQ2 · Correspondence</span><span class="g-claim">Shuffling actions among the retrieved shots barely changes success.</span><span class="g-num">−0.21 … +1.45 Pts</span><span class="g-ctx">2- To 4-Shot Checkpoints On LIBERO-Plus</span></a>
+    <a href="#difficulty"><span class="g-rq">RQ3 · Difficulty</span><span class="g-claim">ICL gains grow with task difficulty, then fade on the hardest variants.</span><span class="g-num">+3.4 → +9.7 Pts</span><span class="g-ctx">π0.5-ICL 4-Shot, Level L1 → L5</span></a>
+    <a href="#shots"><span class="g-rq">RQ4 · Context length</span><span class="g-claim">More shots are not always better, in training or at inference.</span><span class="g-num">82.44% Vs 80.16%</span><span class="g-ctx">3-Shot π0.5-ICL With 2 Vs 3 Shots</span></a>
   </nav>
 </section>
 
 <section class="block frame" id="setup">
   <div class="sec-head">
     <div class="eyebrow">Setup</div>
-    <h2>How demonstrations enter the control loop</h2>
+    <h2>How Demonstrations Enter The Control Loop</h2>
     <p class="lede">Compare the original VLA’s control loop with our ICL pipeline. Follow the arrows from the current observation through action execution and back to the next query.</p>
   </div>
-  <div class="icl-toolbar"><button type="button" id="toggle-flow" aria-controls="icl-diagrams" hidden>Pause animation</button></div>
+  <div class="icl-toolbar"><button type="button" id="toggle-flow" aria-controls="icl-diagrams" hidden>Pause Animation</button></div>
   <div class="icl-compare" id="icl-diagrams">
     <figure class="icl-flow" aria-labelledby="no-demos-title">
-      <header><h3 id="no-demos-title">Original VLA</h3><p>Closed-loop control from the current query alone</p></header>
+      <header><h3 id="no-demos-title">Original VLA</h3><p>Closed-Loop Control From The Current Query Alone</p></header>
       <div class="flow-body">
-        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe next query q<sub>t+m</sub></span></div>
+        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe Next Query q<sub>t+m</sub></span></div>
         <div class="flow-node flow-query" data-stage="0">
-          <b>Current query q<sub>t</sub></b>
+          <b>Current Query q<sub>t</sub></b>
           <div class="flow-cameras">
             <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
             <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
           </div>
-          <small>Task instruction · robot state*</small>
+          <small>Task Instruction · Robot State*</small>
         </div>
         <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
         <div class="flow-node flow-vla" data-stage="3">
-          <b>Original VLA policy</b>
-          <div class="flow-policy-inputs"><span class="flow-policy-token">Query q<sub>t</sub></span></div>
-          <small>Predicts from the current observation and instruction.<br>Public LIBERO checkpoint · frozen at inference</small>
+          <b>Original VLA Policy</b>
         </div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
-        <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
+        <div class="flow-node flow-action" data-stage="4"><b>Predicted Action Chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
         <div class="flow-node flow-execute" data-stage="4">
-          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO robot motion"></video>
-          <div><b>Execute m actions</b><small>Read the new observation and replan.</small></div>
+          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO Robot Motion"></video>
+          <div><b>Execute m Actions</b><small>Read the new observation and replan.</small></div>
         </div>
       </div>
     </figure>
 
     <figure class="icl-flow with-demos" aria-labelledby="with-demos-title">
-      <header><h3 id="with-demos-title">VLA with in-context learning</h3><p>Retrieve demonstration frames at each replanning step</p></header>
+      <header><h3 id="with-demos-title">VLA With In-Context Learning</h3><p>Retrieve Demonstration Frames At Each Replanning Step</p></header>
       <div class="flow-body">
-        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe next query q<sub>t+m</sub> and retrieve again</span></div>
+        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe Next Query q<sub>t+m</sub> And Retrieve Again</span></div>
         <div class="flow-sources">
           <div class="flow-node flow-query" data-stage="0">
             <b>Query q<sub>t</sub></b>
-            <div class="flow-cameras"><div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top view</div></div>
+            <div class="flow-cameras"><div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top View</div></div>
           </div>
           <div class="flow-arrow" data-stage="1" aria-hidden="true"></div>
-          <div class="flow-node flow-query" data-stage="1"><b>DINOv2 retrieval</b><small>Match top views</small></div>
+          <div class="flow-node flow-query" data-stage="1"><b>DINOv2 Retrieval</b><small>Match Top Views</small></div>
           <div class="flow-arrow reverse" data-stage="1" aria-hidden="true"></div>
           <div class="flow-node flow-bank" data-stage="0">
-            <b>Task demo bank</b>
+            <b>Task Demo Bank</b>
             <div class="flow-cameras"><div class="flow-camera"><img src="static/videos/ketchup-2-top.jpg" alt="" width="46" height="46"></div></div>
-            <small>Expert rollouts</small>
+            <small>Expert Rollouts</small>
           </div>
         </div>
         <div class="flow-joins" aria-hidden="true">
-          <div class="flow-arrow" data-stage="2">Current query</div>
-          <div class="flow-arrow" data-stage="2">Top N retrieved shots</div>
+          <div class="flow-arrow" data-stage="2">Current Query</div>
+          <div class="flow-arrow" data-stage="2">Top N Retrieved Shots</div>
         </div>
         <div class="flow-node flow-context" data-stage="2">
-          <b>Context window C<sub>t</sub> = (E<sub>t</sub>, q<sub>t</sub>)</b>
+          <b>Context Window C<sub>t</sub> = (E<sub>t</sub>, q<sub>t</sub>)</b>
           <div class="flow-slots">
             <div class="flow-current">
-              <b>Query at t</b>
+              <b>Query At t</b>
               <div class="flow-cameras">
                 <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
@@ -514,13 +509,13 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
               <span class="flow-chunk">? Predict Â<sub>t</sub></span>
             </div>
             <div class="flow-shot">
-              <b>Shot 1 · frame u₁</b>
+              <b>Shot 1 · Frame u₁</b>
               <div class="flow-cameras">
                 <div class="flow-camera"><img src="static/videos/ketchup-1-top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/videos/ketchup-1-wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
               <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
-              <span class="flow-chunk">Known actions A₁</span>
+              <span class="flow-chunk">Known Actions A₁</span>
             </div>
             <div class="flow-shot">
               <b>… Shot N · frame u<sub>N</sub></b>
@@ -529,22 +524,21 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
                 <div class="flow-camera"><img src="static/videos/ketchup-4-wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
               <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
-              <span class="flow-chunk">Known actions A<sub>N</sub></span>
+              <span class="flow-chunk">Known Actions A<sub>N</sub></span>
             </div>
           </div>
         </div>
         <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
         <div class="flow-node flow-vla is-icl" data-stage="3">
-          <b>ICL policy</b>
-          <div class="flow-policy-inputs"><span class="flow-policy-token">Query q<sub>t</sub></span> + <span class="flow-policy-token demo">Retrieved demos E<sub>t</sub></span></div>
-          <small>Uses demo observations and known action chunks to inform the query prediction.<br>Post-trained with retrieved context · frozen at inference</small>
+          <b>ICL Policy</b>
+          <small>Original VLA Policy Post-Trained With ICL</small>
         </div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
-        <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
+        <div class="flow-node flow-action" data-stage="4"><b>Predicted Action Chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
         <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
         <div class="flow-node flow-execute" data-stage="4">
-          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO robot motion"></video>
-          <div><b>Execute m actions</b><small>Read the new observation and replan.</small></div>
+          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO Robot Motion"></video>
+          <div><b>Execute m Actions</b><small>Read the new observation and replan.</small></div>
         </div>
       </div>
     </figure>
@@ -554,7 +548,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 
   <div class="setup-grid">
     <div>
-      <h3>What we changed</h3>
+      <h3>What We Changed</h3>
       <dl class="defs">
         <div><dt>Policy</dt><dd style="margin:0">We extend the public π0.5-LIBERO and InternVLA-A1.5 LIBERO checkpoints to condition on retrieved observations and known action chunks. The query’s action prediction can attend to both its own observation and the retrieved shots. Demo actions carry role and retrieval rank.</dd></div>
         <div><dt>Training</dt><dd style="margin:0">We post-train separate checkpoints for K = 1, 2, 3 and 4 shots using the same 2,000 LIBERO-40 trajectories. During training, DINOv2 retrieval searches frames from other episodes of the same task.</dd></div>
@@ -564,7 +558,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     <div>
       <div class="table-wrap">
         <table class="bench">
-          <thead><tr><th>Benchmark</th><th class="n">Base tasks</th><th class="n">Task configs</th><th class="n">Eval rollouts</th></tr></thead>
+          <thead><tr><th>Benchmark</th><th class="n">Base Tasks</th><th class="n">Task Configs</th><th class="n">Eval Rollouts</th></tr></thead>
           <tbody>
             <tr><td>LIBERO-40</td><td class="n">40</td><td class="n">40</td><td class="n">2,000</td></tr>
             <tr><td>LIBERO-Plus</td><td class="n">40</td><td class="n">10,030</td><td class="n">10,030</td></tr>
@@ -577,7 +571,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     </div>
   </div>
   <details class="icl-details">
-    <summary>View the paper’s retrieval diagram (Figure 2)</summary>
+    <summary>View The Paper’s Retrieval Diagram (Figure 2)</summary>
     <figure>
       <div class="sheet"><img loading="lazy" src="static/figures/fig2_context_window.png" alt="The current query retrieves top-K frames by top-camera image similarity. Retrieved frames and the query form the policy’s context window."></div>
       <figcaption><b>Figure 2.</b> The query q<sub>t</sub> retrieves K examples from the retrieval bank. These examples form the demonstration context E<sub>t</sub>; together with q<sub>t</sub> they make the context window C<sub>t</sub> that the policy uses to predict the action chunk Â<sub>t</sub>.</figcaption>
@@ -588,7 +582,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 <section class="block frame" id="explore">
   <div class="sec-head">
     <div class="eyebrow">Interactive</div>
-    <h2>Break the context window</h2>
+    <h2>Break The Context Window</h2>
     <p class="lede">Each query sees four retrieved shots. Pick a model, a benchmark and an intervention to see what happens to closed-loop performance. Numbers are from Table 2 of the paper (4-shot checkpoints).</p>
   </div>
 
@@ -610,21 +604,21 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
       <div class="ctl"><span>Intervention</span>
         <div class="seg" data-key="mode" role="group" aria-label="Intervention">
-          <button type="button" data-v="full" aria-pressed="true">Full context</button>
-          <button type="button" data-v="shuf" aria-pressed="false">Shuffle actions</button>
-          <button type="button" data-v="wrong" aria-pressed="false">Wrong-task demos</button>
+          <button type="button" data-v="full" aria-pressed="true">Full Context</button>
+          <button type="button" data-v="shuf" aria-pressed="false">Shuffle Actions</button>
+          <button type="button" data-v="wrong" aria-pressed="false">Wrong-Task Demos</button>
         </div>
       </div>
     </div>
 
-    <div class="media-toolbar"><button type="button" id="toggle-clips" aria-controls="strip" aria-pressed="false">Pause videos</button></div>
-    <div class="strip-wrap"><div class="strip" id="strip" aria-label="Context window: four retrieved shots followed by the current query"></div><p class="strip-note">Looping top / wrist views from <a href="https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets" target="_blank" rel="noopener">LIBERO demonstrations</a>, played at 2× speed. Clips illustrate the context structure; they are not actual retrieved rankings or model predictions. State and action blocks are schematic.</p></div>
+    <div class="media-toolbar"><button type="button" id="toggle-clips" aria-controls="strip" aria-pressed="false">Pause Videos</button></div>
+    <div class="strip-wrap"><div class="strip" id="strip" aria-label="Context Window: four retrieved shots followed by the current query"></div><p class="strip-note">Looping top / wrist views from <a href="https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets" target="_blank" rel="noopener">LIBERO demonstrations</a>, played at 2× speed. Clips illustrate the context structure; they are not actual retrieved rankings or model predictions. State and action blocks are schematic.</p></div>
 
     <div class="result">
       <div class="readout" aria-live="polite">
-        <span class="eyebrow" id="ro-label">Success rate</span>
+        <span class="eyebrow" id="ro-label">Success Rate</span>
         <b class="mono" id="ro-val">70.05%</b>
-        <span class="delta" id="ro-delta">reference</span>
+        <span class="delta" id="ro-delta">Reference</span>
         <p id="ro-text"></p>
       </div>
       <div>
@@ -638,8 +632,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
 <section class="block frame" id="findings">
   <div class="sec-head">
     <div class="eyebrow">Findings</div>
-    <h2>Four questions about in-context demonstrations</h2>
-    <p class="lede">Controlled interventions on demonstration content, cross-modal correspondence, task difficulty and context length.</p>
+    <h2>Four Questions About In-Context Demonstrations</h2>
+    <p class="lede">Controlled Interventions On Demonstration Content, Cross-Modal Correspondence, Task Difficulty And Context Length.</p>
   </div>
 
   <article class="finding" id="modality">
@@ -653,22 +647,22 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           <p>On LIBERO-Mem, strict success with full context is only 1.5% for π0.5-ICL and 1.0% for InternVLA-ICL, so we compare mean tiered scores, which credit partial progress. Removing demonstration actions causes the largest drop for both models: 11.18 → 8.35 and 17.31 → 10.75.</p>
         </div>
         <div class="callouts">
-          <div class="callout"><b class="mono">53.99 → 43.90</b><span>π0.5-ICL on LIBERO-Pro without demonstration actions</span></div>
-          <div class="callout"><b class="mono">−4.50 pts</b><span>InternVLA-ICL on LIBERO without demonstration vision</span></div>
-          <div class="callout"><b class="mono">17.31 → 10.75</b><span>InternVLA-ICL tiered score on LIBERO-Mem without actions</span></div>
+          <div class="callout"><b class="mono">53.99 → 43.90</b><span>π0.5-ICL On LIBERO-Pro Without Demonstration Actions</span></div>
+          <div class="callout"><b class="mono">−4.50 Pts</b><span>InternVLA-ICL On LIBERO Without Demonstration Vision</span></div>
+          <div class="callout"><b class="mono">17.31 → 10.75</b><span>InternVLA-ICL Tiered Score On LIBERO-Mem Without Actions</span></div>
         </div>
       </div>
     </div>
     <div class="figs one indent">
       <div class="chart-card" id="mod-card">
         <div class="chart-top">
-          <div><h4>Change when one demonstration modality is removed</h4><p class="sub">4-shot checkpoints · points vs full context · Figures 3 and 4</p></div>
+          <div><h4>Change When One Demonstration Modality Is Removed</h4><p class="sub">4-Shot Checkpoints · Points Vs Full Context · Figures 3 And 4</p></div>
           <div class="seg" data-key="mod" role="group" aria-label="Model">
             <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
             <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
           </div>
         </div>
-        <div class="legend"><span><i style="background:var(--m-vis)"></i>Without vision</span><span><i style="background:var(--m-act)"></i>Without actions</span><span><i style="background:var(--m-lang)"></i>Without language</span></div>
+        <div class="legend"><span><i style="background:var(--m-vis)"></i>Without Vision</span><span><i style="background:var(--m-act)"></i>Without Actions</span><span><i style="background:var(--m-lang)"></i>Without Language</span></div>
         <svg class="fluid" id="mod-chart" role="img"></svg>
         <div class="tip" id="mod-tip"></div>
         <p class="chart-note">Hover a bar for the absolute score. LIBERO-Mem compares mean tiered scores, since strict success is at most 2% in every condition. InternVLA-ICL on LIBERO-Plus uses the 5,364-variant subset; π0.5-ICL uses all 10,030 variants.</p>
@@ -688,22 +682,22 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
           <p>An action ablation tests whether the tolerance extends beyond the retrieved set. <em>Slot Swap</em> permutes the retrieved chunks; <em>Same-Task</em> replaces them with chunks from other frames of the query task; <em>Cross-Task</em> uses chunks retrieved from another task. Both replacements score below Slot Swap on all four benchmarks. On LIBERO, Slot Swap changes success by +0.3 and +0.1 points, while Same-Task costs 5.5 and 13.0 points. <strong>Choosing action chunks from relevant frames matters more than their exact pairing with observations.</strong></p>
         </div>
         <div class="callouts">
-          <div class="callout"><b class="mono">−0.21 … +1.45</b><span>Change from shuffling actions, 2- to 4-shot checkpoints, LIBERO-Plus</span></div>
-          <div class="callout"><b class="mono">≤ 0.49 pts</b><span>Shuffling effect in 7 of 8 model–benchmark pairs, 4-shot</span></div>
-          <div class="callout"><b class="mono">−5.5 / −13.0</b><span>Same-Task replacement on LIBERO, π0.5-ICL / InternVLA-ICL</span></div>
+          <div class="callout"><b class="mono">−0.21 … +1.45</b><span>Change From Shuffling Actions, 2- To 4-Shot Checkpoints, LIBERO-Plus</span></div>
+          <div class="callout"><b class="mono">≤ 0.49 Pts</b><span>Shuffling Effect In 7 Of 8 Model–Benchmark Pairs, 4-Shot</span></div>
+          <div class="callout"><b class="mono">−5.5 / −13.0</b><span>Same-Task Replacement On LIBERO, π0.5-ICL / InternVLA-ICL</span></div>
         </div>
       </div>
     </div>
     <div class="figs one indent">
       <div class="chart-card" id="pert-card">
         <div class="chart-top">
-          <div><h4>Change after perturbing demonstration actions</h4><p class="sub">4-shot checkpoints · points vs full context · Figure 5</p></div>
+          <div><h4>Change After Perturbing Demonstration Actions</h4><p class="sub">4-Shot Checkpoints · Points Vs Full Context · Figure 5</p></div>
           <div class="seg" data-key="pert" role="group" aria-label="Model">
             <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
             <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
           </div>
         </div>
-        <div class="legend"><span><i style="background:var(--accent)"></i>Slot Swap · permute retrieved chunks</span><span><i style="background:var(--loss);opacity:.5"></i>Same-Task · chunks from other frames</span><span><i style="background:var(--loss)"></i>Cross-Task · chunks from another task</span></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Slot Swap · Permute Retrieved Chunks</span><span><i style="background:var(--loss);opacity:.5"></i>Same-Task · Chunks From Other Frames</span><span><i style="background:var(--loss)"></i>Cross-Task · Chunks From Another Task</span></div>
         <svg class="fluid" id="pert-chart" role="img"></svg>
         <div class="tip" id="pert-tip"></div>
         <p class="chart-note">Performance falls when the actions no longer come from the retrieved frames, while shuffling within them has little effect. LIBERO-Mem reports mean tiered score.</p>
@@ -727,7 +721,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     <div class="figs indent">
       <div class="chart-card" id="diff-card">
         <div class="chart-top">
-          <div><h4>ICL gain by difficulty level</h4><p class="sub">LIBERO-Plus · points over each checkpoint's baseline · Figure 6</p></div>
+          <div><h4>ICL Gain By Difficulty Level</h4><p class="sub">LIBERO-Plus · Points Over Each Checkpoint's Baseline · Figure 6</p></div>
           <div class="seg" data-key="diff" role="group" aria-label="Model">
             <button type="button" data-v="pi" aria-pressed="true">π0.5-ICL</button>
             <button type="button" data-v="iv" aria-pressed="false">InternVLA-ICL</button>
@@ -740,7 +734,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
       <div class="chart-card" id="ptype-card">
         <div class="chart-top">
-          <div><h4>ICL gain by perturbation type</h4><p class="sub">LIBERO-Plus · 4-shot checkpoints · points over the original VLA · Figure 7</p></div>
+          <div><h4>ICL Gain By Perturbation Type</h4><p class="sub">LIBERO-Plus · 4-Shot Checkpoints · Points Over The Original VLA · Figure 7</p></div>
         </div>
         <div class="legend"><span><i style="background:var(--s1)"></i>π0.5-ICL</span><span><i style="background:var(--s2)"></i>InternVLA-ICL</span></div>
         <svg class="fluid" id="ptype-chart" role="img"></svg>
@@ -764,8 +758,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     <div class="figs indent">
       <div class="chart-card" id="heat-card">
         <div class="chart-top">
-          <div><h4>Training shots K × inference shots N</h4><p class="sub">Success rate (%), 5,364-variant LIBERO-Plus subset</p></div>
-          <div class="seg" data-key="heat" role="group" aria-label="Heatmap model">
+          <div><h4>Training Shots K × Inference Shots N</h4><p class="sub">Success Rate (%), 5,364-Variant LIBERO-Plus Subset</p></div>
+          <div class="seg" data-key="heat" role="group" aria-label="Heatmap Model">
             <button type="button" data-v="pi" aria-pressed="true">π0.5</button>
             <button type="button" data-v="iv" aria-pressed="false">InternVLA</button>
           </div>
@@ -774,7 +768,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
       <div class="chart-card" id="k-card">
         <div class="chart-top">
-          <div><h4>Full-context success by training shots</h4><p class="sub">All 10,030 LIBERO-Plus variants, N = K</p></div>
+          <div><h4>Full-Context Success By Training Shots</h4><p class="sub">All 10,030 LIBERO-Plus Variants, N = K</p></div>
           <div class="legend"><span><i style="background:var(--s1)"></i>π0.5-ICL</span><span><i style="background:var(--s2)"></i>InternVLA-ICL</span></div>
         </div>
         <svg id="k-chart" viewBox="0 0 360 230" role="img" aria-label="Line chart of success versus training shots K. π0.5-ICL: 73.59, 69.14, 75.15, 70.05. InternVLA-ICL: 84.18, 83.56, 83.31, 84.53."></svg>
@@ -818,7 +812,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   };
   var NAMES = { pi: "π0.5-ICL", iv: "InternVLA-ICL", libero: "LIBERO", plus: "LIBERO-Plus", pro: "LIBERO-Pro", mem: "LIBERO-Mem" };
   var MODES = ["full", "shuf", "wrong"];
-  var MODE_LABEL = { full: "Full context", shuf: "Shuffled", wrong: "Wrong-task" };
+  var MODE_LABEL = { full: "Full Context", shuf: "Shuffled", wrong: "Wrong-Task" };
   var state = { model: "pi", bench: "plus", mode: "full", heat: "pi", mod: "pi", pert: "pi", diff: "pi" };
   var RENDER = {}; // seg key -> re-render function, filled in by each chart below
   var SIGMA = [1, 2, 3, 0]; // derangement used for the illustration: shot i shows actions of shot σ(i)
@@ -855,7 +849,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         if (promise) promise.catch(function () { /* Poster remains visible if autoplay is blocked. */ });
       } else video.pause();
     });
-    clipButton.textContent = clipsPaused ? "Play videos" : "Pause videos";
+    clipButton.textContent = clipsPaused ? "Play Videos" : "Pause Videos";
     clipButton.setAttribute("aria-pressed", String(clipsPaused));
   }
   function setClip(ref, name) {
@@ -871,13 +865,13 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   function tiles(prefix, description) {
     var t = el("div", "tiles"), refs = {};
     ["top", "wrist"].forEach(function (lab) {
-      var tile = el("div", "tile"); tile.dataset.l = lab;
+      var tile = el("div", "tile"); tile.dataset.l = lab === "top" ? "Top" : "Wrist";
       var video = el("video");
       video.muted = true; video.defaultMuted = true; video.loop = true; video.playsInline = true;
       video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
       video.preload = "metadata";
-      video.setAttribute("aria-label", description + ", " + lab + " camera");
-      var fallback = el("img"); fallback.alt = description + ", " + lab + " camera"; fallback.hidden = true;
+      video.setAttribute("aria-label", description + ", " + tile.dataset.l + " Camera");
+      var fallback = el("img"); fallback.alt = description + ", " + tile.dataset.l + " Camera"; fallback.hidden = true;
       video.addEventListener("error", function () { video.hidden = true; fallback.hidden = false; });
       tile.appendChild(video); tile.appendChild(fallback); t.appendChild(tile);
       refs[lab] = { tile: tile, video: video, fallback: fallback };
@@ -912,7 +906,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       clearTimeout(timer);
       var running = visible && !document.hidden && !paused;
       plot.classList.toggle("playing", running);
-      button.textContent = paused ? "Play animation" : "Pause animation";
+      button.textContent = paused ? "Play Animation" : "Pause Animation";
       if (running) {
         nodes.forEach(function (node) { node.classList.toggle("active-stage", Number(node.dataset.stage) === stage); });
         timer = setTimeout(function () { stage = (stage + 1) % durations.length; render(); }, durations[stage]);
@@ -943,7 +937,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   var shotEls = [];
   for (var i = 0; i < 4; i++) {
     var c = el("div", "shot");
-    var h = el("header"); h.appendChild(el("b", null, "Shot " + (i + 1))); h.appendChild(el("small", null, "rank " + (i + 1)));
+    var h = el("header"); h.appendChild(el("b", null, "Shot " + (i + 1))); h.appendChild(el("small", null, "Rank " + (i + 1)));
     var tl = tiles("ketchup-" + (i + 1), "Shot " + (i + 1) + ": " + TASK);
     c.appendChild(h); c.appendChild(tl); c.appendChild(stateBar("s" + (i + 1)));
     var ins = el("div", "instr"); c.appendChild(ins);
@@ -952,10 +946,10 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   }
   strip.appendChild(el("div", "sep"));
   var q = el("div", "shot query");
-  var qh = el("header"); qh.appendChild(el("b", null, "Query")); qh.appendChild(el("small", null, "frame t"));
+  var qh = el("header"); qh.appendChild(el("b", null, "Query")); qh.appendChild(el("small", null, "Frame t"));
   q.appendChild(qh); q.appendChild(tiles("ketchup-5", "Query illustration: " + TASK)); q.appendChild(stateBar("st"));
   q.appendChild(el("div", "instr", "“" + TASK + "”"));
-  q.appendChild(el("div", "act q", "<span>? predict Â<sub>t</sub></span>"));
+  q.appendChild(el("div", "act q", "<span>? Predict Â<sub>t</sub></span>"));
   strip.appendChild(q);
 
   var bars = document.getElementById("bars");
@@ -975,7 +969,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       var prefix = (other ? "drawer-" : "ketchup-") + (i + 1);
       ["top", "wrist"].forEach(function (lab) {
         setClip(s.tiles[lab], prefix + "-" + lab);
-        s.tiles[lab].video.setAttribute("aria-label", "Shot " + (i + 1) + ": " + (other ? WRONG : TASK) + ", " + lab + " camera");
+        s.tiles[lab].video.setAttribute("aria-label", "Shot " + (i + 1) + ": " + (other ? WRONG : TASK) + ", " + s.tiles[lab].tile.dataset.l + " Camera");
       });
       s.ins.textContent = "“" + (m === "wrong" ? WRONG : TASK) + "”";
       var src = m === "shuf" ? SIGMA[i] : i;
@@ -993,11 +987,11 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       b.row.classList.toggle("on", k === idx);
     });
     document.getElementById("axis-max").textContent = max + (isMem ? "" : "%");
-    document.getElementById("ro-label").textContent = (isMem ? "Mean tiered score" : "Success rate") + " · " + NAMES[state.model] + " · " + NAMES[state.bench];
+    document.getElementById("ro-label").textContent = (isMem ? "Mean Tiered Score" : "Success Rate") + " · " + NAMES[state.model] + " · " + NAMES[state.bench];
     document.getElementById("ro-val").textContent = fmt(d[idx]) + "%";
     var delta = document.getElementById("ro-delta");
-    if (idx === 0) { delta.textContent = "reference"; delta.style.color = "var(--muted)"; }
-    else { var dd = d[idx] - d[0]; delta.textContent = sign(dd) + " pts vs full context"; delta.style.color = dd < -1 ? "var(--loss)" : "var(--ink-2)"; }
+    if (idx === 0) { delta.textContent = "Reference"; delta.style.color = "var(--muted)"; }
+    else { var dd = d[idx] - d[0]; delta.textContent = sign(dd) + " Pts Vs Full Context"; delta.style.color = dd < -1 ? "var(--loss)" : "var(--ink-2)"; }
     var text = {
       full: "Every shot keeps its own images, state, instruction and action chunk.",
       shuf: "Action chunks are permuted so that no shot keeps its own actions. The set of actions in the context is unchanged.",
@@ -1075,7 +1069,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     iv: { libero: [96.60, 92.10, 95.80, 94.85], plus: [88.80, 84.97, 87.38, 87.12], pro: [54.77, 54.20, 57.10, 54.65], mem: [17.31, 14.29, 10.75, 15.51] }
   };
   var MEM_STRICT = { pi: [1.5, 1.5, 1.5, 0.5], iv: [1.0, 0.5, 1.0, 2.0] };
-  var MOD_SERIES = [{ label: "Without vision", color: "var(--m-vis)" }, { label: "Without actions", color: "var(--m-act)" }, { label: "Without language", color: "var(--m-lang)" }];
+  var MOD_SERIES = [{ label: "Without Vision", color: "var(--m-vis)" }, { label: "Without Actions", color: "var(--m-act)" }, { label: "Without Language", color: "var(--m-lang)" }];
   RENDER.mod = function () {
     deltaBars({
       svg: document.getElementById("mod-chart"), card: document.getElementById("mod-card"), tip: document.getElementById("mod-tip"),
@@ -1083,8 +1077,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       val: function (m, b, si) { var d = MOD[m][b]; return +(d[si + 1] - d[0]).toFixed(2); },
       tipHtml: function (m, g, si) {
         var d = MOD[m][g.key], v = +(d[si + 1] - d[0]).toFixed(2), mem = g.key === "mem";
-        return "<b>" + MOD_SERIES[si].label + "</b> · " + g.label + "<br>" + (mem ? "Tiered score " : "") + d[si + 1].toFixed(2) + (mem ? "" : "%") + " vs " + d[0].toFixed(2) + (mem ? "" : "%") + " full · <b>" + signed(v, 2) + " pts</b>" +
-          (mem ? "<br>Strict success " + MEM_STRICT[m][si + 1].toFixed(1) + "% (full " + MEM_STRICT[m][0].toFixed(1) + "%)" : "");
+        return "<b>" + MOD_SERIES[si].label + "</b> · " + g.label + "<br>" + (mem ? "Tiered Score " : "") + d[si + 1].toFixed(2) + (mem ? "" : "%") + " Vs " + d[0].toFixed(2) + (mem ? "" : "%") + " Full · <b>" + signed(v, 2) + " Pts</b>" +
+          (mem ? "<br>Strict Success " + MEM_STRICT[m][si + 1].toFixed(1) + "% (Full " + MEM_STRICT[m][0].toFixed(1) + "%)" : "");
       },
       aria: function (m) { return NAMES[m] + ": change vs full context when removing demonstration vision, actions or language. " + BENCH4.map(function (g) { var d = MOD[m][g.key]; return g.label + " " + [1, 2, 3].map(function (i) { return signed(+(d[i] - d[0]).toFixed(2), 2); }).join(", "); }).join("; ") + "."; }
     });
@@ -1096,16 +1090,16 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     iv: { libero: [0.1, -13, -8], plus: [0.01, -2.58, -3.34], pro: [0.18, -4.5, -5.5], mem: [-2.34, -3, -3] }
   };
   var PERT_SERIES = [
-    { label: "Slot Swap", what: "retrieved chunks permuted across slots", color: "var(--accent)" },
-    { label: "Same-Task", what: "chunks from other frames of the query task", color: "var(--loss)", opacity: 0.5 },
-    { label: "Cross-Task", what: "chunks retrieved from another task", color: "var(--loss)" }
+    { label: "Slot Swap", what: "Retrieved Chunks Permuted Across Slots", color: "var(--accent)" },
+    { label: "Same-Task", what: "Chunks From Other Frames Of The Query Task", color: "var(--loss)", opacity: 0.5 },
+    { label: "Cross-Task", what: "Chunks Retrieved From Another Task", color: "var(--loss)" }
   ];
   RENDER.pert = function () {
     deltaBars({
       svg: document.getElementById("pert-chart"), card: document.getElementById("pert-card"), tip: document.getElementById("pert-tip"),
       model: state.pert, groups: BENCH4, series: PERT_SERIES,
       val: function (m, b, si) { return PERT[m][b][si]; },
-      tipHtml: function (m, g, si) { return "<b>" + PERT_SERIES[si].label + "</b> · " + g.label + "<br>" + PERT_SERIES[si].what + "<br><b>" + signed(PERT[m][g.key][si]) + " pts</b> vs full context" + (g.key === "mem" ? " (tiered score)" : ""); },
+      tipHtml: function (m, g, si) { return "<b>" + PERT_SERIES[si].label + "</b> · " + g.label + "<br>" + PERT_SERIES[si].what + "<br><b>" + signed(PERT[m][g.key][si]) + " Pts</b> Vs Full Context" + (g.key === "mem" ? " (Tiered Score)" : ""); },
       aria: function (m) { return NAMES[m] + ": change vs full context for Slot Swap, Same-Task and Cross-Task. " + BENCH4.map(function (g) { return g.label + " " + PERT[m][g.key].map(function (v) { return signed(v); }).join(", "); }).join("; ") + "."; }
     });
   };
@@ -1119,7 +1113,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   RENDER.diff = function () {
     var m = state.diff, data = DIFF[m], col = m === "pi" ? "var(--s1)" : "var(--s2)";
     var svg = document.getElementById("diff-chart"), card = document.getElementById("diff-card"), tip = document.getElementById("diff-tip");
-    document.getElementById("diff-legend").innerHTML = data.map(function (_, k) { return '<span><i style="background:' + col + ";opacity:" + K_OPACITY[k] + '"></i>' + (k + 1) + "-shot</span>"; }).join("");
+    document.getElementById("diff-legend").innerHTML = data.map(function (_, k) { return '<span><i style="background:' + col + ";opacity:" + K_OPACITY[k] + '"></i>' + (k + 1) + "-Shot</span>"; }).join("");
     var H = 250, w = fluid(svg, H), L = 40, R = w - 10, T = 16, B = H - 34;
     var lo = -2, hi = 15, tk = m === "pi" ? [0, 3, 6, 9, 12, 15] : [-2, 0, 2, 4];
     if (m === "iv") { lo = -2; hi = 4; }
@@ -1141,7 +1135,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       hit.addEventListener("mouseenter", function () {
         guide.setAttribute("x1", x(j)); guide.setAttribute("x2", x(j)); guide.setAttribute("opacity", 0.5);
         var top = Math.min.apply(null, data.map(function (r) { return y(r[j]); }));
-        showTip(tip, card, svg, x(j), top, "<b>" + NAMES[m] + " · L" + (j + 1) + "</b><br>" + data.map(function (r, k) { return (k + 1) + "-shot " + signed(r[j], 1); }).join(" · "));
+        showTip(tip, card, svg, x(j), top, "<b>" + NAMES[m] + " · L" + (j + 1) + "</b><br>" + data.map(function (r, k) { return (k + 1) + "-Shot " + signed(r[j], 1); }).join(" · "));
       });
       hit.addEventListener("mouseleave", function () { guide.setAttribute("opacity", 0); hideTip(tip); });
     })(j);
@@ -1149,8 +1143,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   };
 
   // RQ3b: gain by LIBERO-Plus perturbation type, 4-shot checkpoints (Figure 7), points over the original VLA.
-  var PTYPE = ["Background textures", "Camera viewpoints", "Language instructions", "Light conditions", "Object layout", "Robot initial states", "Sensor noise"];
-  var PTYPE_SHORT = ["Background", "Camera", "Language", "Light", "Layout", "Robot init.", "Sensor noise"];
+  var PTYPE = ["Background Textures", "Camera Viewpoints", "Language Instructions", "Light Conditions", "Object Layout", "Robot Initial States", "Sensor Noise"];
+  var PTYPE_SHORT = ["Background", "Camera", "Language", "Light", "Layout", "Robot Init.", "Sensor Noise"];
   var PT = { pi: [7.16, 13.70, 3.00, 9.89, 3.41, 10.32, 5.30], iv: [-4.54, 1.32, 1.04, -1.47, -1.31, 11.32, 0.91] };
   RENDER.ptype = function () {
     var svg = document.getElementById("ptype-chart"), card = document.getElementById("ptype-card"), tip = document.getElementById("ptype-tip");
@@ -1169,7 +1163,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         var x0 = Math.min(x(v), x(0)), bwid = Math.max(Math.abs(x(v) - x(0)), 1.5);
         s("rect", { x: x0, y: y0, width: bwid, height: bh, rx: 3, fill: p[0] === "pi" ? "var(--s1)" : "var(--s2)" }, svg);
         var hit = s("rect", { x: L, y: y0 - 1, width: R - L, height: bh + 2, fill: "transparent" }, svg);
-        hover(hit, function () { showTip(tip, card, svg, v >= 0 ? x(v) : x(0), y0, NAMES[p[0]] + " · " + name + ": <b>" + signed(v, 2) + " pts</b>"); }, tip);
+        hover(hit, function () { showTip(tip, card, svg, v >= 0 ? x(v) : x(0), y0, NAMES[p[0]] + " · " + name + ": <b>" + signed(v, 2) + " Pts</b>"); }, tip);
       });
     });
     svg.setAttribute("aria-label", "ICL gain by LIBERO-Plus perturbation type, 4-shot. " + PTYPE.map(function (n, i) { return n + ": π0.5-ICL " + signed(PT.pi[i], 1) + ", InternVLA-ICL " + signed(PT.iv[i], 1); }).join("; ") + ".");
@@ -1205,12 +1199,12 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         var t = (row[n] - mn) / (mx - mn);
         var c = lo.map(function (v, i) { return Math.round(v + (hi[i] - v) * t); });
         var fg = dark ? (t > 0.55 ? "#08201a" : "var(--ink)") : (t > 0.55 ? "#ffffff" : "var(--ink)");
-        var tag = (n === k + 1 ? "full context" : n === 0 ? "no demonstrations" : n + " of " + (k + 1) + " shots");
+        var tag = (n === k + 1 ? "Full Context" : n === 0 ? "No Demonstrations" : n + " Of " + (k + 1) + " Shots");
         html += '<td class="' + (row[n] === best ? "best" : "") + '" style="background:rgb(' + c.join(",") + ');color:' + fg + '" title="K=' + (k + 1) + ", N=" + n + " (" + tag + "): " + row[n].toFixed(2) + '%">' + row[n].toFixed(2) + "</td>";
       }
       html += "</tr>";
     });
-    html += "</tbody><caption>Rows: training shots K. Columns: inference shots N ≤ K. Outlined cell: best N for that checkpoint. Colour scale per model.</caption></table>";
+    html += "</tbody><caption>Rows: Training Shots K. Columns: Inference Shots N ≤ K. Outlined Cell: Best N For That Checkpoint. Colour Scale Per Model.</caption></table>";
     document.getElementById("heat").innerHTML = html;
   }
 
