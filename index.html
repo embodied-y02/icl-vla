@@ -302,6 +302,9 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .flow-rank-guide span { display: flex; justify-content: space-between; gap: 4px; }
 .flow-rank-guide i { font-style: normal; }
 .flow-rank-guide::after { content: ""; height: 5px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent), var(--surface) 78%)); }
+.flow-context.active-stage .flow-rank-guide::after { animation: flow-rank-reveal 1.4s ease-in-out both; animation-play-state: paused; }
+.icl-compare.playing .flow-context.active-stage .flow-rank-guide::after { animation-play-state: running; }
+@keyframes flow-rank-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .flow-query-guide { align-self: center; color: var(--flow-blue); font: .72rem var(--f-mono); }
 .flow-shot, .flow-current { display: grid; gap: 4px; min-width: 0; padding: 6px; border: 1px solid color-mix(in srgb, var(--accent), var(--line) 55%); border-radius: 6px; background: var(--surface); }
 .flow-current { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); }
