@@ -298,6 +298,11 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .flow-context { gap: 8px; }
 .flow-context > b { color: var(--accent); }
 .flow-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.flow-rank-guide { grid-column: span 2; display: grid; gap: 4px; color: var(--accent); font: .72rem var(--f-mono); }
+.flow-rank-guide span { display: flex; justify-content: space-between; gap: 4px; }
+.flow-rank-guide i { font-style: normal; }
+.flow-rank-guide::after { content: ""; height: 5px; border-radius: 4px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent), var(--surface) 78%)); }
+.flow-query-guide { align-self: center; color: var(--flow-blue); font: .72rem var(--f-mono); }
 .flow-shot, .flow-current { display: grid; gap: 4px; min-width: 0; padding: 6px; border: 1px solid color-mix(in srgb, var(--accent), var(--line) 55%); border-radius: 6px; background: var(--surface); }
 .flow-current { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); }
 .flow-shot b, .flow-current b { font-size: .77rem; }
@@ -502,15 +507,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         <div class="flow-node flow-context" data-stage="2">
           <b>Context Window C<sub>t</sub> = (E<sub>t</sub>, q<sub>t</sub>)</b>
           <div class="flow-slots">
-            <div class="flow-current">
-              <b>Query At t</b>
-              <div class="flow-cameras">
-                <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
-                <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
-              </div>
-              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
-              <span class="flow-chunk">? Predict Â<sub>t</sub></span>
-            </div>
+            <div class="flow-rank-guide">Similarity To Query<span><b>Highest</b><i aria-hidden="true">→</i><b>Lowest</b></span></div>
+            <div class="flow-query-guide">Current Query</div>
             <div class="flow-shot">
               <b>Shot 1 · Frame u₁</b>
               <div class="flow-cameras">
@@ -521,13 +519,22 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
               <span class="flow-chunk">Known Actions A₁</span>
             </div>
             <div class="flow-shot">
-              <b>… Shot N · frame u<sub>N</sub></b>
+              <b>… Shot N · Frame u<sub>N</sub></b>
               <div class="flow-cameras">
                 <div class="flow-camera"><img src="static/videos/ketchup-4-top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/videos/ketchup-4-wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
               <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
               <span class="flow-chunk">Known Actions A<sub>N</sub></span>
+            </div>
+            <div class="flow-current">
+              <b>Query At t</b>
+              <div class="flow-cameras">
+                <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
+                <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
+              </div>
+              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-chunk">? Predict Â<sub>t</sub></span>
             </div>
           </div>
         </div>
