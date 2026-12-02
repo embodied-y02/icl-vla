@@ -263,34 +263,71 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .heat caption { caption-side: bottom; font-size: 0.75rem; color: var(--muted); padding-top: 8px; }
 
 /* setup */
-.icl-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
-.icl-flow { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.icl-toolbar { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+.icl-toolbar button { font: inherit; font-size: .88rem; padding: 5px 13px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: var(--surface); cursor: pointer; }
+.icl-compare { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr); gap: 16px; }
+.icl-flow { --flow-blue: #24679a; --flow-gold: #9c4a0f; display: flex; flex-direction: column; min-width: 0; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .icl-flow.with-demos { border-color: var(--accent); }
-.icl-flow h3 { font-family: var(--f-display); font-size: 1.55rem; font-weight: 500; }
-.icl-flow header p, .icl-node p { color: var(--ink-2); font-size: .9rem; line-height: 1.4; }
-.icl-node { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
-.icl-node b { font-size: .94rem; }
-.icl-query { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
-.icl-views { display: flex; gap: 4px; }
-.icl-views img { width: clamp(32px, 5vw, 52px); height: auto; aspect-ratio: 1; border-radius: 4px; }
-.icl-next { position: relative; margin-top: 16px; }
-.icl-next::before { content: "↓" / ""; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 1.1rem; }
-.icl-context { gap: 7px; }
-.icl-context.empty { border-style: dashed; background: var(--surface); }
-.with-demos .icl-context { border-color: var(--accent); }
-.icl-fields { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 0; }
-.icl-fields li { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: .78rem; }
-.icl-fields .known-action, .icl-output { background: var(--accent-soft); }
-.icl-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-.icl-inputs span { padding: 2px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); font: .75rem var(--f-mono); }
-.icl-inputs .icl-shot { background: var(--accent-soft); }
+.icl-flow h3 { font-family: var(--f-display); font-size: 1.55rem; font-weight: 500; line-height: 1.15; }
+.icl-flow header p, .flow-note { color: var(--ink-2); font-size: .85rem; line-height: 1.35; }
+.icl-flow header p { margin-top: 5px; }
+.icl-flow:first-of-type { align-self: start; }
+.flow-body { position: relative; display: grid; align-content: center; flex: 1; padding-left: 26px; isolation: isolate; }
+.flow-node { display: grid; align-content: center; gap: 4px; min-width: 0; position: relative; padding: 9px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: var(--bg); text-align: center; line-height: 1.3; }
+.flow-node b { font-size: .88rem; }
+.flow-node small { color: var(--ink-2); font-size: .75rem; line-height: 1.3; }
+.flow-query, .flow-vla { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); background: color-mix(in srgb, var(--flow-blue) 8%, var(--surface)); }
+.flow-bank, .flow-context { border-color: color-mix(in srgb, var(--accent), var(--line) 55%); background: var(--accent-soft); }
+.flow-action { border-color: color-mix(in srgb, var(--flow-gold), var(--line) 55%); background: color-mix(in srgb, var(--flow-gold) 9%, var(--surface)); }
+.flow-rail { position: absolute; z-index: -1; top: 26px; bottom: 26px; left: 3px; width: 23px; border: 2px dashed var(--flow-blue); border-right: 0; border-radius: 9px 0 0 9px; }
+.flow-rail::after { content: ""; position: absolute; right: 0; top: -5px; border-block: 4px solid transparent; border-left: 6px solid var(--flow-blue); }
+.flow-rail-label { position: absolute; inset: 9px auto 9px -5px; margin-block: auto; height: max-content; writing-mode: vertical-rl; padding: 4px 1px; background: var(--surface); color: var(--flow-blue); font: .67rem var(--f-mono); transform: rotate(180deg); }
+.flow-arrow { display: grid; justify-items: center; align-content: center; min-height: 25px; color: var(--flow-blue); font: .72rem var(--f-mono); text-align: center; }
+.flow-arrow::after { content: ""; display: block; width: 9px; height: 17px; background: currentColor; clip-path: polygon(39% 0, 61% 0, 61% 65%, 100% 65%, 50% 100%, 0 65%, 39% 65%); }
+.flow-sources, .flow-joins { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, .85fr) 16px minmax(0, 1fr); }
+.flow-sources .flow-arrow { align-self: center; transform: rotate(-90deg); }
+.flow-sources .flow-arrow.reverse { transform: rotate(90deg); }
+.flow-joins .flow-arrow { padding-top: 3px; }
+.flow-joins .flow-arrow:nth-child(2) { grid-column: 3; }
+.flow-cameras { display: flex; justify-content: center; gap: 5px; }
+.flow-camera { min-width: 0; display: grid; gap: 1px; text-align: center; font-size: .67rem; color: var(--ink-2); }
+.flow-camera img { width: 46px; height: auto; aspect-ratio: 1; border-radius: 4px; }
+.flow-bank img { box-shadow: 2px 2px var(--surface), 4px 4px color-mix(in srgb, var(--accent), var(--line) 55%); margin-right: 4px; }
+.flow-context { gap: 8px; }
+.flow-context > b { color: var(--accent); }
+.flow-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.flow-shot, .flow-current { display: grid; gap: 4px; min-width: 0; padding: 6px; border: 1px solid color-mix(in srgb, var(--accent), var(--line) 55%); border-radius: 6px; background: var(--surface); }
+.flow-current { border-color: color-mix(in srgb, var(--flow-blue), var(--line) 60%); }
+.flow-shot b, .flow-current b { font-size: .77rem; }
+.flow-state { display: flex; justify-content: center; align-items: center; gap: 3px; padding-inline: 2px; color: var(--flow-blue); font: .67rem var(--f-mono); }
+.flow-state::after { content: ""; width: 29px; height: 5px; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 6px); opacity: .6; }
+.flow-chunk { padding: 3px 2px; border: 1px solid color-mix(in srgb, var(--flow-gold), var(--line) 60%); border-radius: 4px; color: var(--flow-gold); background: color-mix(in srgb, var(--flow-gold) 8%, var(--surface)); font: .71rem var(--f-mono); overflow-wrap: anywhere; }
+.flow-current .flow-chunk { border-style: dashed; }
+.flow-branches { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 6px; }
+.flow-branches > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+.flow-execute { grid-template-columns: auto minmax(0, 1fr); align-items: center; text-align: left; gap: 9px; }
+.flow-execute video { width: 52px; aspect-ratio: 1; display: block; border-radius: 5px; }
+.flow-execute small { display: block; }
+.flow-node.active-stage { outline: 2px solid var(--accent); outline-offset: 2px; }
+.flow-arrow.active-stage { color: var(--accent); }
+.icl-compare.playing .flow-arrow.active-stage::after { animation: flow-pulse .8s ease-in-out infinite alternate; }
+.flow-rail.active-stage { border-style: solid; border-color: var(--accent); }
+@keyframes flow-pulse { from { opacity: .4; } to { opacity: 1; } }
 .icl-loop { margin-top: 12px; color: var(--ink-2); font-size: .92rem; }
 .icl-details { margin-top: 18px; }
 .icl-details summary { width: fit-content; color: var(--accent); cursor: pointer; }
 .icl-details figure { margin-top: 12px; }
-@media (max-width: 600px) {
-  .icl-compare { grid-template-columns: minmax(0, 1fr); }
-  .icl-flow { grid-row: auto; grid-template-rows: auto; padding: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .icl-flow { --flow-blue: #8bc7ee; --flow-gold: #f3b77f; } }
+:root[data-theme="dark"] .icl-flow { --flow-blue: #8bc7ee; --flow-gold: #f3b77f; }
+@media (max-width: 820px) { .icl-compare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 470px) {
+  .icl-flow { padding: 12px; }
+  .flow-body { padding-left: 18px; }
+  .flow-rail { width: 15px; }
+  .flow-sources, .flow-joins { grid-template-columns: minmax(0, 1fr) 12px minmax(0, .95fr) 12px minmax(0, 1fr); }
+  .flow-node { padding: 6px; }
+  .flow-camera img { width: 28px; }
+  .flow-node small { font-size: .7rem; }
 }
 table.bench { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 table.bench th, table.bench td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
@@ -407,40 +444,113 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   <div class="sec-head">
     <div class="eyebrow">Setup</div>
     <h2>How demonstrations enter the control loop</h2>
-    <p class="lede">At each replanning step, the same ICL checkpoint predicts the robot’s next actions from the current query, with or without demonstration context.</p>
+    <p class="lede">Compare the original VLA’s control loop with our ICL pipeline. Follow the arrows from the current observation through action execution and back to the next query.</p>
   </div>
-  <div class="icl-compare">
+  <div class="icl-toolbar"><button type="button" id="toggle-flow" aria-controls="icl-diagrams" hidden>Pause animation</button></div>
+  <div class="icl-compare" id="icl-diagrams">
     <figure class="icl-flow" aria-labelledby="no-demos-title">
-      <header><h3 id="no-demos-title">Without demonstrations</h3><p>Query only · N = 0</p></header>
-      <div class="icl-node icl-query">
-        <div class="icl-views"><img src="static/videos/ketchup-5-top.jpg" alt="" width="128" height="128"><img src="static/videos/ketchup-5-wrist.jpg" alt="" width="128" height="128"></div>
-        <div><b>Current query q<sub>t</sub></b><p>Top and wrist images, task instruction, robot state*</p></div>
+      <header><h3 id="no-demos-title">Original VLA</h3><p>Closed-loop control from the current query alone</p></header>
+      <div class="flow-body">
+        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe next query q<sub>t+m</sub></span></div>
+        <div class="flow-node flow-query" data-stage="0">
+          <b>Current query q<sub>t</sub></b>
+          <div class="flow-cameras">
+            <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
+            <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
+          </div>
+          <small>Task instruction · robot state*</small>
+        </div>
+        <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
+        <div class="flow-node flow-vla" data-stage="3"><b>Original VLA policy</b><small>Public LIBERO checkpoint · frozen at inference</small></div>
+        <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
+        <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
+        <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
+        <div class="flow-node flow-execute" data-stage="4">
+          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO robot motion"></video>
+          <div><b>Execute m actions</b><small>Read the new observation and replan.</small></div>
+        </div>
       </div>
-      <div class="icl-node icl-next icl-context empty"><b>No context slots</b><p>Send the current query directly to the policy.</p></div>
-      <div class="icl-node icl-next"><b>Frozen VLA predicts Â<sub>t</sub></b><div class="icl-inputs"><span>Query q<sub>t</sub></span></div></div>
-      <div class="icl-node icl-next icl-output"><b>Execute actions</b><p>Observe the result and replan.</p></div>
     </figure>
+
     <figure class="icl-flow with-demos" aria-labelledby="with-demos-title">
-      <header><h3 id="with-demos-title">With demonstrations</h3><p>Query + retrieved shots · 1 ≤ N ≤ K</p></header>
-      <div class="icl-node icl-query">
-        <div class="icl-views"><img src="static/videos/ketchup-5-top.jpg" alt="" width="128" height="128"><img src="static/videos/ketchup-5-wrist.jpg" alt="" width="128" height="128"></div>
-        <div><b>Same current query q<sub>t</sub></b><p>Top and wrist images, task instruction, robot state*</p></div>
+      <header><h3 id="with-demos-title">VLA with in-context learning</h3><p>Retrieve demonstration frames at each replanning step</p></header>
+      <div class="flow-body">
+        <div class="flow-rail" data-stage="5"><span class="flow-rail-label">Observe next query q<sub>t+m</sub> and retrieve again</span></div>
+        <div class="flow-sources">
+          <div class="flow-node flow-query" data-stage="0">
+            <b>Query q<sub>t</sub></b>
+            <div class="flow-cameras"><div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top view</div></div>
+          </div>
+          <div class="flow-arrow" data-stage="1" aria-hidden="true"></div>
+          <div class="flow-node flow-query" data-stage="1"><b>DINOv2 retrieval</b><small>Match top views</small></div>
+          <div class="flow-arrow reverse" data-stage="1" aria-hidden="true"></div>
+          <div class="flow-node flow-bank" data-stage="0">
+            <b>Task demo bank</b>
+            <div class="flow-cameras"><div class="flow-camera"><img src="static/videos/ketchup-2-top.jpg" alt="" width="46" height="46"></div></div>
+            <small>Expert rollouts</small>
+          </div>
+        </div>
+        <div class="flow-joins" aria-hidden="true">
+          <div class="flow-arrow" data-stage="2">Current query</div>
+          <div class="flow-arrow" data-stage="2">Top N retrieved shots</div>
+        </div>
+        <div class="flow-node flow-context" data-stage="2">
+          <b>Context window C<sub>t</sub> = (E<sub>t</sub>, q<sub>t</sub>)</b>
+          <div class="flow-slots">
+            <div class="flow-current">
+              <b>Query at t</b>
+              <div class="flow-cameras">
+                <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
+                <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
+              </div>
+              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-chunk">? Predict Â<sub>t</sub></span>
+            </div>
+            <div class="flow-shot">
+              <b>Shot 1 · frame u₁</b>
+              <div class="flow-cameras">
+                <div class="flow-camera"><img src="static/videos/ketchup-1-top.jpg" alt="" width="46" height="46">Top</div>
+                <div class="flow-camera"><img src="static/videos/ketchup-1-wrist.jpg" alt="" width="46" height="46">Wrist</div>
+              </div>
+              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-chunk">Known actions A₁</span>
+            </div>
+            <div class="flow-shot">
+              <b>… Shot N · frame u<sub>N</sub></b>
+              <div class="flow-cameras">
+                <div class="flow-camera"><img src="static/videos/ketchup-4-top.jpg" alt="" width="46" height="46">Top</div>
+                <div class="flow-camera"><img src="static/videos/ketchup-4-wrist.jpg" alt="" width="46" height="46">Wrist</div>
+              </div>
+              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-chunk">Known actions A<sub>N</sub></span>
+            </div>
+          </div>
+        </div>
+        <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
+        <div class="flow-node flow-vla" data-stage="3"><b>ICL policy</b><small>Post-trained on demonstrations · frozen at inference</small></div>
+        <div class="flow-branches">
+          <div>
+            <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
+            <div class="flow-node flow-action" data-stage="3"><b>π0.5-ICL · Action interpolation</b><small>Blend prediction with nearest shot A₁</small></div>
+            <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
+          </div>
+          <div>
+            <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
+            <div class="flow-node" data-stage="3"><b>InternVLA-ICL</b><small>Use the model prediction directly</small></div>
+            <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="flow-node flow-action" data-stage="4"><b>Predicted action chunk Â<sub>t</sub></b><small>â<sub>t</sub> · â<sub>t+1</sub> · …</small></div>
+        <div class="flow-arrow" data-stage="4" aria-hidden="true"></div>
+        <div class="flow-node flow-execute" data-stage="4">
+          <video src="static/videos/ketchup-5-top.mp4" poster="static/videos/ketchup-5-top.jpg" preload="none" muted playsinline loop aria-label="Illustrative LIBERO robot motion"></video>
+          <div><b>Execute m actions</b><small>Read the new observation and replan.</small></div>
+        </div>
       </div>
-      <div class="icl-node icl-next icl-context">
-        <b>Retrieve shots for this query</b>
-        <p>Match the current top image against the task bank. Each ranked shot comes from one demo frame u.</p>
-        <ul class="icl-fields" aria-label="Fields in each retrieved shot">
-          <li>Top image</li><li>Wrist image</li><li>Task instruction</li><li>Robot state*</li><li class="known-action">Known action chunk from u</li>
-        </ul>
-      </div>
-      <div class="icl-node icl-next">
-        <b>Same frozen VLA predicts Â<sub>t</sub></b>
-        <div class="icl-inputs" aria-label="Policy input"><span>Query q<sub>t</sub></span> + <span class="icl-shot">Shot 1</span> <span class="icl-shot">…</span> <span class="icl-shot">Shot N</span></div>
-      </div>
-      <div class="icl-node icl-next icl-output"><b>Execute actions</b><p>Observe the result and retrieve again at the next replan.</p></div>
     </figure>
   </div>
-  <p class="icl-loop">* InternVLA-A1.5 consumes robot state in the query and each shot. π0.5 leaves state out of its model inputs. On LIBERO, LIBERO-Plus and LIBERO-Pro, π0.5 predicts 10 actions and executes the first 5 before replanning. InternVLA predicts and executes 8.</p>
+  <p class="icl-loop">* Robot state is a model input for InternVLA-A1.5. π0.5 uses images and instruction. On LIBERO, LIBERO-Plus and LIBERO-Pro, π0.5 predicts 10 actions and executes the first 5 before replanning. InternVLA predicts and executes 8.</p>
+  <p class="flow-note">Both diagrams use the same illustrative LIBERO footage. The shot cards depict the input structure.</p>
 
   <div class="setup-grid">
     <div>
@@ -785,6 +895,46 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       clipsVisible = entries[0].isIntersecting; updatePlayback();
     }, { threshold: 0.05 }).observe(strip);
   } else clipsVisible = true;
+
+  // Show the stages of a replanning cycle in both setup diagrams.
+  (function () {
+    var plot = document.getElementById("icl-diagrams");
+    var button = document.getElementById("toggle-flow");
+    var durations = [1400, 1800, 2300, 1800, 2800, 1600];
+    var nodes = plot.querySelectorAll("[data-stage]");
+    var videos = plot.querySelectorAll("video");
+    var stage = 0;
+    var timer;
+    var visible = !("IntersectionObserver" in window);
+    var paused = reduceMotion.matches;
+
+    function render() {
+      clearTimeout(timer);
+      var running = visible && !document.hidden && !paused;
+      plot.classList.toggle("playing", running);
+      button.textContent = paused ? "Play animation" : "Pause animation";
+      if (running) {
+        nodes.forEach(function (node) { node.classList.toggle("active-stage", Number(node.dataset.stage) === stage); });
+        timer = setTimeout(function () { stage = (stage + 1) % durations.length; render(); }, durations[stage]);
+      }
+      videos.forEach(function (video) {
+        if (running && stage === 4) {
+          var promise = video.play();
+          if (promise) promise.catch(function () { /* Keep the poster when playback is unavailable. */ });
+        } else video.pause();
+      });
+    }
+
+    button.hidden = false;
+    button.addEventListener("click", function () { paused = !paused; render(); });
+    document.addEventListener("visibilitychange", render);
+    reduceMotion.addEventListener("change", function (event) { paused = event.matches; render(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; render(); }, { threshold: 0.1 }).observe(plot);
+    }
+    render();
+  })();
+
   function stateBar(label) {
     var s = el("div", "state"); s.appendChild(el("em", null, label));
     for (var i = 0; i < 7; i++) s.appendChild(el("i"));
