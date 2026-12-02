@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-/* Layout: one 1040px reading frame, left-aligned. Hero → abstract → interactive context window → setup → four findings (the paper's four research questions) → BibTeX. */
+/* Layout: hero → abstract → setup → interactive context window → findings → BibTeX. */
 :root {
   --bg: #f5f8f7;
   --surface: #ffffff;
@@ -263,6 +263,35 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .heat caption { caption-side: bottom; font-size: 0.75rem; color: var(--muted); padding-top: 8px; }
 
 /* setup */
+.icl-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.icl-flow { display: grid; grid-row: span 5; grid-template-rows: subgrid; gap: 12px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.icl-flow.with-demos { border-color: var(--accent); }
+.icl-flow h3 { font-family: var(--f-display); font-size: 1.55rem; font-weight: 500; }
+.icl-flow header p, .icl-node p { color: var(--ink-2); font-size: .9rem; line-height: 1.4; }
+.icl-node { display: grid; align-content: center; gap: 3px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); }
+.icl-node b { font-size: .94rem; }
+.icl-query { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.icl-views { display: flex; gap: 4px; }
+.icl-views img { width: clamp(32px, 5vw, 52px); height: auto; aspect-ratio: 1; border-radius: 4px; }
+.icl-next { position: relative; margin-top: 16px; }
+.icl-next::before { content: "↓" / ""; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 1.1rem; }
+.icl-context { gap: 7px; }
+.icl-context.empty { border-style: dashed; background: var(--surface); }
+.with-demos .icl-context { border-color: var(--accent); }
+.icl-fields { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.icl-fields li { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: .78rem; }
+.icl-fields .known-action, .icl-output { background: var(--accent-soft); }
+.icl-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.icl-inputs span { padding: 2px 6px; border-radius: 4px; background: var(--surface); border: 1px solid var(--line); font: .75rem var(--f-mono); }
+.icl-inputs .icl-shot { background: var(--accent-soft); }
+.icl-loop { margin-top: 12px; color: var(--ink-2); font-size: .92rem; }
+.icl-details { margin-top: 18px; }
+.icl-details summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.icl-details figure { margin-top: 12px; }
+@media (max-width: 600px) {
+  .icl-compare { grid-template-columns: minmax(0, 1fr); }
+  .icl-flow { grid-row: auto; grid-template-rows: auto; padding: 14px; }
+}
 table.bench { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 table.bench th, table.bench td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 table.bench th { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
@@ -291,8 +320,8 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
     <a class="brand" href="#top">In-Context Examples for VLAs</a>
     <ul>
       <li><a class="l" href="#abstract">Abstract</a></li>
-      <li><a class="l" href="#explore">Context window</a></li>
       <li><a class="l" href="#setup">Setup</a></li>
+      <li><a class="l" href="#explore">Context window</a></li>
       <li><a class="l" href="#findings">Findings</a></li>
       <li><a class="l" href="#bibtex">BibTeX</a></li>
     </ul>
@@ -374,6 +403,78 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
   </nav>
 </section>
 
+<section class="block frame" id="setup">
+  <div class="sec-head">
+    <div class="eyebrow">Setup</div>
+    <h2>How demonstrations enter the control loop</h2>
+    <p class="lede">At each replanning step, the same ICL checkpoint predicts the robot’s next actions from the current query, with or without demonstration context.</p>
+  </div>
+  <div class="icl-compare">
+    <figure class="icl-flow" aria-labelledby="no-demos-title">
+      <header><h3 id="no-demos-title">Without demonstrations</h3><p>Query only · N = 0</p></header>
+      <div class="icl-node icl-query">
+        <div class="icl-views"><img src="static/videos/ketchup-5-top.jpg" alt="" width="128" height="128"><img src="static/videos/ketchup-5-wrist.jpg" alt="" width="128" height="128"></div>
+        <div><b>Current query q<sub>t</sub></b><p>Top and wrist images, task instruction, robot state*</p></div>
+      </div>
+      <div class="icl-node icl-next icl-context empty"><b>No context slots</b><p>Send the current query directly to the policy.</p></div>
+      <div class="icl-node icl-next"><b>Frozen VLA predicts Â<sub>t</sub></b><div class="icl-inputs"><span>Query q<sub>t</sub></span></div></div>
+      <div class="icl-node icl-next icl-output"><b>Execute actions</b><p>Observe the result and replan.</p></div>
+    </figure>
+    <figure class="icl-flow with-demos" aria-labelledby="with-demos-title">
+      <header><h3 id="with-demos-title">With demonstrations</h3><p>Query + retrieved shots · 1 ≤ N ≤ K</p></header>
+      <div class="icl-node icl-query">
+        <div class="icl-views"><img src="static/videos/ketchup-5-top.jpg" alt="" width="128" height="128"><img src="static/videos/ketchup-5-wrist.jpg" alt="" width="128" height="128"></div>
+        <div><b>Same current query q<sub>t</sub></b><p>Top and wrist images, task instruction, robot state*</p></div>
+      </div>
+      <div class="icl-node icl-next icl-context">
+        <b>Retrieve shots for this query</b>
+        <p>Match the current top image against the task bank. Each ranked shot comes from one demo frame u.</p>
+        <ul class="icl-fields" aria-label="Fields in each retrieved shot">
+          <li>Top image</li><li>Wrist image</li><li>Task instruction</li><li>Robot state*</li><li class="known-action">Known action chunk from u</li>
+        </ul>
+      </div>
+      <div class="icl-node icl-next">
+        <b>Same frozen VLA predicts Â<sub>t</sub></b>
+        <div class="icl-inputs" aria-label="Policy input"><span>Query q<sub>t</sub></span> + <span class="icl-shot">Shot 1</span> <span class="icl-shot">…</span> <span class="icl-shot">Shot N</span></div>
+      </div>
+      <div class="icl-node icl-next icl-output"><b>Execute actions</b><p>Observe the result and retrieve again at the next replan.</p></div>
+    </figure>
+  </div>
+  <p class="icl-loop">* InternVLA-A1.5 consumes robot state in the query and each shot. π0.5 leaves state out of its model inputs. On LIBERO, LIBERO-Plus and LIBERO-Pro, π0.5 predicts 10 actions and executes the first 5 before replanning. InternVLA predicts and executes 8.</p>
+
+  <div class="setup-grid">
+    <div>
+      <h3>What we changed</h3>
+      <dl class="defs">
+        <div><dt>Policy</dt><dd style="margin:0">We extend the public π0.5-LIBERO and InternVLA-A1.5 LIBERO checkpoints to condition on retrieved observations and known action chunks. Demo actions carry role and retrieval rank. π0.5 also blends its prediction with the nearest shot’s action chunk when one is available.</dd></div>
+        <div><dt>Training</dt><dd style="margin:0">We post-train separate checkpoints for K = 1, 2, 3 and 4 shots using the same 2,000 LIBERO-40 trajectories. During training, DINOv2 retrieval searches frames from other episodes of the same task.</dd></div>
+        <div><dt>Evaluation</dt><dd style="margin:0">We freeze model weights and vary the context: how many shots to keep, which modalities to show, how actions are paired with observations, and which task bank supplies the shots. N = 0 evaluates the ICL checkpoint with an empty context. The original VLA is a separate baseline.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="table-wrap">
+        <table class="bench">
+          <thead><tr><th>Benchmark</th><th class="n">Base tasks</th><th class="n">Task configs</th><th class="n">Eval rollouts</th></tr></thead>
+          <tbody>
+            <tr><td>LIBERO-40</td><td class="n">40</td><td class="n">40</td><td class="n">2,000</td></tr>
+            <tr><td>LIBERO-Plus</td><td class="n">40</td><td class="n">10,030</td><td class="n">10,030</td></tr>
+            <tr><td>LIBERO-Pro</td><td class="n">40</td><td class="n">200†</td><td class="n">10,000†</td></tr>
+            <tr><td>LIBERO-Mem</td><td class="n">10</td><td class="n">10</td><td class="n">200‡</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot-note">Rollouts per model for one complete evaluation. † One configuration per base task for each of five perturbation types, 50 rollouts each. ‡ 20 rollouts per task.</p>
+    </div>
+  </div>
+  <details class="icl-details">
+    <summary>View the paper’s retrieval diagram (Figure 2)</summary>
+    <figure>
+      <div class="sheet"><img loading="lazy" src="static/figures/fig2_context_window.png" alt="The current query retrieves top-K frames by top-camera image similarity. Retrieved frames and the query form the policy’s context window."></div>
+      <figcaption><b>Figure 2.</b> The query q<sub>t</sub> retrieves K examples from the retrieval bank. These examples form the demonstration context E<sub>t</sub>; together with q<sub>t</sub> they make the context window C<sub>t</sub> that the policy uses to predict the action chunk Â<sub>t</sub>.</figcaption>
+    </figure>
+  </details>
+</section>
+
 <section class="block frame" id="explore">
   <div class="sec-head">
     <div class="eyebrow">Interactive</div>
@@ -420,41 +521,6 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
         <div class="bars" id="bars"></div>
         <div class="axis-note"><span>0</span><span id="axis-max">100%</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="block frame" id="setup">
-  <div class="sec-head">
-    <div class="eyebrow">Setup</div>
-    <h2>From retrieval to action prediction</h2>
-    <p class="lede">We fix which examples are retrieved and then intervene on what is inside them. Parameters stay frozen at evaluation time.</p>
-  </div>
-  <figure>
-    <div class="sheet"><img src="static/figures/fig2_context_window.png" alt="Diagram: the current query retrieves top-K frames from task demonstrations by top-camera image similarity; the K shots plus the query form the context window fed to the frozen VLA, which outputs an action chunk. Each shot holds top and wrist images, robot state, instruction and an action chunk."></div>
-    <figcaption><b>Figure 2.</b> The query q<sub>t</sub> retrieves K examples from the retrieval bank. These examples form the demonstration context E<sub>t</sub>; together with q<sub>t</sub> they make the context window C<sub>t</sub> that the policy uses to predict the action chunk Â<sub>t</sub>.</figcaption>
-  </figure>
-
-  <div class="setup-grid">
-    <dl class="defs">
-      <div><dt>One shot</dt><dd style="margin:0">A frame-level example e<sub>j,u</sub> = (v, s, ℓ, A): top and wrist images, proprioceptive state, task instruction and the action chunk at frame u of demonstration j.</dd></div>
-      <div><dt>Retrieval</dt><dd style="margin:0">DINOv2 embeddings of the top-camera image; K-nearest-neighbour search within the query task, excluding the query episode. Shots are ordered by similarity, most similar first.</dd></div>
-      <div><dt>Backbones</dt><dd style="margin:0">π0.5-LIBERO and InternVLA-A1.5, each extended following RICL and initialised from its public LIBERO checkpoint.</dd></div>
-      <div><dt>Post-training</dt><dd style="margin:0">Full LIBERO-40 (2,000 trajectories, 40 tasks), one checkpoint per K ∈ {1, 2, 3, 4}. 30k steps for π0.5-ICL, 60k for InternVLA-ICL.</dd></div>
-    </dl>
-    <div>
-      <div class="table-wrap">
-        <table class="bench">
-          <thead><tr><th>Benchmark</th><th class="n">Base tasks</th><th class="n">Task configs</th><th class="n">Eval rollouts</th></tr></thead>
-          <tbody>
-            <tr><td>LIBERO-40</td><td class="n">40</td><td class="n">40</td><td class="n">2,000</td></tr>
-            <tr><td>LIBERO-Plus</td><td class="n">40</td><td class="n">10,030</td><td class="n">10,030</td></tr>
-            <tr><td>LIBERO-Pro</td><td class="n">40</td><td class="n">200†</td><td class="n">10,000†</td></tr>
-            <tr><td>LIBERO-Mem</td><td class="n">10</td><td class="n">10</td><td class="n">200‡</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="foot-note">Rollouts per model for one complete evaluation. † One configuration per base task for each of five perturbation types, 50 rollouts each. ‡ 20 rollouts per task.</p>
     </div>
   </div>
 </section>
