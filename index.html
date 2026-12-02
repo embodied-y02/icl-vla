@@ -318,7 +318,6 @@ svg .zero { stroke: var(--ink-2); stroke-width: 1; }
 .icl-compare.playing .flow-arrow.active-stage::after { animation: flow-pulse .8s ease-in-out infinite alternate; }
 .flow-rail.active-stage { border-style: solid; border-color: var(--accent); }
 @keyframes flow-pulse { from { opacity: .4; } to { opacity: 1; } }
-.icl-loop { margin-top: 12px; color: var(--ink-2); font-size: .92rem; }
 .icl-details { margin-top: 18px; }
 .icl-details summary { width: fit-content; color: var(--accent); cursor: pointer; }
 .icl-details figure { margin-top: 12px; }
@@ -463,7 +462,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
             <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
             <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
           </div>
-          <small>Task Instruction · Robot State*</small>
+          <small>Task Instruction · Robot State</small>
         </div>
         <div class="flow-arrow" data-stage="3" aria-hidden="true"></div>
         <div class="flow-node flow-vla" data-stage="3">
@@ -515,7 +514,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
                 <div class="flow-camera"><img src="static/videos/ketchup-1-top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/videos/ketchup-1-wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
-              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-state">State</span><small>“Pick up the ketchup”</small>
               <span class="flow-chunk">Known Actions A₁</span>
             </div>
             <div class="flow-shot">
@@ -524,7 +523,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
                 <div class="flow-camera"><img src="static/videos/ketchup-4-top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/videos/ketchup-4-wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
-              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-state">State</span><small>“Pick up the ketchup”</small>
               <span class="flow-chunk">Known Actions A<sub>N</sub></span>
             </div>
             <div class="flow-current">
@@ -533,7 +532,7 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
                 <div class="flow-camera"><img src="static/frames/query_top.jpg" alt="" width="46" height="46">Top</div>
                 <div class="flow-camera"><img src="static/frames/query_wrist.jpg" alt="" width="46" height="46">Wrist</div>
               </div>
-              <span class="flow-state">State*</span><small>“Pick up the ketchup”</small>
+              <span class="flow-state">State</span><small>“Pick up the ketchup”</small>
               <span class="flow-chunk">? Predict Â<sub>t</sub></span>
             </div>
           </div>
@@ -553,7 +552,6 @@ footer { padding-block: 40px 56px; border-top: 1px solid var(--line); color: var
       </div>
     </figure>
   </div>
-  <p class="icl-loop">* Robot state is a model input for InternVLA-A1.5. π0.5 uses images and instruction. On LIBERO, LIBERO-Plus and LIBERO-Pro, π0.5 predicts 10 actions and executes the first 5 before replanning. InternVLA predicts and executes 8.</p>
   <p class="flow-note">Both diagrams use the same illustrative LIBERO footage. The shot cards depict the input structure.</p>
 
   <div class="setup-grid">
